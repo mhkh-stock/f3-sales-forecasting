@@ -53,7 +53,7 @@ def main():
           f"streamlit {'installed' if module.st else 'NOT installed (guard active)'}")
     app_text = (APP / "streamlit_app.py").read_text(encoding="utf-8")
     layer_text = (APP / "data_layer.py").read_text(encoding="utf-8")
-    for literal in ("3180782", "935732", "5427745", "13312577", "244675",
+    for literal in ("3180782", "1223551", "5138014", "13312577", "244675",
                     "21.92", "3570464", "3175594"):
         check(f"no hard-coded headline {literal} in app code",
               literal not in app_text and literal not in layer_text)

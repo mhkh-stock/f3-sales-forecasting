@@ -74,8 +74,8 @@ same message.
 
 All 39 weekly points, lower bounds and upper bounds (3 models × 13
 weeks) match to BRL 0.00, as do the total lower/upper bounds
-(plain naive BRL 935,732.49 – 5,427,745.25; Holt BRL 1,390,238.98 –
-5,750,689.23; SARIMA BRL 1,143,910.84 – 5,207,277.24) and the clipped
+(plain naive BRL 1,223,551.14 – 5,138,014.20; Holt BRL 1,671,364.54 –
+5,469,563.66; SARIMA BRL 1,405,883.23 – 4,945,304.83) and the clipped
 lower-bound counts (plain naive 1, Holt 0, SARIMA 0). The SARIMA refit
 with `loglikelihood_burn=0` re-derives the same grid pick —
 order (1, 1, 1) × (0, 1, 1, 52), **AIC 2040.37**, log-likelihood

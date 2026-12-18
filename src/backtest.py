@@ -72,6 +72,9 @@ except ImportError:
 def mape(actual, forecast):
     actual = np.asarray(actual, dtype=float)
     forecast = np.asarray(forecast, dtype=float)
+    if np.any(actual == 0):
+        raise ValueError("MAPE is undefined for a zero actual week; "
+                         "use MAE/sMAPE for zero-revenue series")
     return float(np.mean(np.abs((actual - forecast) / actual)) * 100)
 
 
@@ -80,10 +83,15 @@ def naive_forecast(train, h):
 
 
 def seasonal_naive_forecast(train, h, lag=SEASONAL_LAG):
+    if len(train) < lag:
+        raise ValueError(
+            f"seasonal-naive needs at least {lag} training weeks, "
+            f"got {len(train)} — refusing to silently fall back to "
+            "plain naive under a seasonal label")
     out = []
     for i in range(h):
         idx = len(train) - lag + i
-        out.append(train[idx] if idx >= 0 else train[-1])
+        out.append(train[idx])
     return np.asarray(out, dtype=float)
 
 
@@ -177,6 +185,7 @@ def main():
     notes = {m: [] for m in models}
     ets_failures = 0
     sarima_grid_failures = {}
+    sarima_clip_notes = []
 
     for origin in ORIGINS:
         train = rev[:origin + 1]
@@ -205,6 +214,10 @@ def main():
             if best is None or aic < best[0]:
                 best = (aic, order, sorder, fc)
         if best is not None:
+            n_clip = int((best[3] < 0).sum())
+            if n_clip:
+                sarima_clip_notes.append(
+                    f"origin {origin}: clipped {n_clip} negative week(s) to 0")
             fc = np.clip(best[3], 0, None)
             for h in range(1, MAX_HORIZON + 1):
                 actual = rev[origin + h]
@@ -234,8 +247,13 @@ def main():
         "mape_by_horizon_pct": horizon_mape(sarima_errors),
         "overall_mape_pct": overall_mape(sarima_errors),
         "n_forecasts": sum(len(v) for v in sarima_errors.values()),
+        "clip_notes": sarima_clip_notes,
         "note": ("Best-by-AIC grid entry re-chosen at each origin; "
-                 "the grid entry is not fixed across origins."),
+                 "the grid entry is not fixed across origins. "
+                 "Backtest origins 60-76 forecast windows overlap the "
+                 "8-week holdout window, so the holdout is a "
+                 "last-window cross-check, not a fully independent "
+                 "test set."),
     }
     backtest["ets_seasonal_failures"] = ets_failures
 
@@ -291,6 +309,9 @@ def main():
     backtest["backtest_ranking"] = [
         {"model": m, "overall_mape_pct": v} for m, v in ranked]
     backtest["selected_model"] = ranked[0][0] if ranked else None
+    # Emitted by the builder (not hand-added to the JSON afterwards).
+    backtest["sarima_phase_b_caveat"] = (
+        "Phase B SARIMA AIC picks used statsmodels' default loglikelihood_burn - a parameter-count tie-break, not a real AIC comparison, because the default burn (106 states) exceeds the 85 observations and zeroes the likelihood. The Phase C refit with loglikelihood_burn=0 gives AIC 2040.37 / log-likelihood -1016.19 for the picked (1, 1, 1)x(0, 1, 1, 52) entry; see analysis/forecast.md. The backtest MAPEs are real forecasts measured against real actuals, so they stand.")
 
     (OUTPUTS / "backtest.json").write_text(json.dumps(backtest, indent=2))
     print("backtest ranking (overall MAPE):")

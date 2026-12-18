@@ -27,8 +27,10 @@ check("restated total cited", brl(fc["series"]["restated_basis_total_brl"]) in e
 check("85 weekly points", fc["series"]["weekly_points"] == 85 and "85 weekly" in exec_md)
 naive = fc["models"]["plain_naive"]
 total = sum(w["point_brl"] for w in naive["weeks"])
-lower = sum(w["lower_90_brl"] for w in naive["weeks"])
-upper = sum(w["upper_90_brl"] for w in naive["weeks"])
+# Total interval is the cumulative-shock form stored in forecast.json,
+# NOT the sum of weekly bounds (fixed in my 18 Dec 2026 review).
+lower = naive["total_lower_90_brl"]
+upper = naive["total_upper_90_brl"]
 check("forecast total cited", brl(round(total, 2)) in exec_md)
 check("interval cited", brl(round(lower, 2)) in exec_md and brl(round(upper, 2)) in exec_md)
 check("selected model plain_naive", fc["selected_model"] == "plain_naive" == bt["selected_model"])

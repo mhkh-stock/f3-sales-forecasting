@@ -73,11 +73,16 @@ def in_pdf(s):
 # --- Headline numbers: one-pager md vs JSON, recomputed where possible ---
 naive = fc["models"]["plain_naive"]
 total = round(sum(w["point_brl"] for w in naive["weeks"]), 2)
-lower = round(sum(w["lower_90_brl"] for w in naive["weeks"]), 2)
-upper = round(sum(w["upper_90_brl"] for w in naive["weeks"]), 2)
+# Total interval: cumulative-shock form, not summed weekly bounds.
+import math as _math
+_half = 1.6448536269514722 * naive["residual_sigma_brl"] * _math.sqrt(819)
+lower = round(max(total - _half, 0.0), 2)
+upper = round(total + _half, 2)
 check("forecast total recomputed = stored", total == naive["total_13wk_brl"])
-check("interval recomputed = stored",
-      lower == naive["total_lower_90_brl"] and upper == naive["total_upper_90_brl"])
+check("interval recomputed = stored (within rounded-sigma tolerance)",
+      abs(lower - naive["total_lower_90_brl"]) <= 1.00
+      and abs(upper - naive["total_upper_90_brl"]) <= 1.00)
+lower, upper = naive["total_lower_90_brl"], naive["total_upper_90_brl"]
 for name, value in [
     ("forecast total", brl(total)),
     ("interval lower", brl(lower)),

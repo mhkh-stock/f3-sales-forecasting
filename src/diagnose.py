@@ -9,21 +9,27 @@ Outputs: analysis/diagnostics.md, outputs/weekly_trend.png,
 Methods
 - Trend: OLS slope of weekly revenue on week index (numpy polyfit),
   plus first-half vs second-half mean comparison.
-- Seasonality: calendar-month mean revenue index (monthly mean / overall
-  monthly mean) and quarterly means. Only Jan-Aug have two yearly
-  observations; Sep-Dec have one (2017) — stated in the report.
+- Seasonality: calendar-month index on a PER-DAY basis (mean daily
+  revenue in that month / overall mean daily revenue, complete
+  months only), so a 28-day February is not marked down against a
+  31-day January just for being shorter. Quarterly means are plain
+  monthly means. Only Jan-Jul have two yearly observations; Aug-Dec
+  have one complete year (2017) — stated in the report. Trend still
+  confounds the index (later months sit on a higher base); it is
+  indicative, not a detrended seasonal component.
 - Stationarity: Augmented Dickey-Fuller test via statsmodels
   (statsmodels 0.15.0, installed in the venv). If statsmodels is ever
   unavailable, the script FAILS LOUDLY instead of faking a p-value —
   see the ImportError branch. A mean/variance split test is reported
   alongside as a plain-English cross-check, never as a substitute.
-- Holdout: last 8 weeks held out (weeks 80-87 of 87). Seasonal-naive
+- Holdout: last 8 weeks held out (weeks 78-85 of 85). Seasonal-naive
   baseline: forecast(week t) = revenue(week t-52). Plain naive
   (forecast = last observed week) reported for comparison. MAPE on the
   8-week holdout for both.
 
 Run:  python3 src/diagnose.py
 """
+import calendar
 import json
 import sys
 from pathlib import Path
@@ -72,6 +78,9 @@ def adf(series, label):
 def mape(actual, forecast):
     actual = np.asarray(actual, dtype=float)
     forecast = np.asarray(forecast, dtype=float)
+    if np.any(actual == 0):
+        raise ValueError("MAPE is undefined for a zero actual week; "
+                         "use MAE/sMAPE for zero-revenue series")
     return float(np.mean(np.abs((actual - forecast) / actual)) * 100)
 
 
@@ -98,11 +107,17 @@ def main():
     monthly = monthly.assign(month=monthly["period_start"].dt.month)
     monthly_complete = monthly_complete.assign(
         month=monthly_complete["period_start"].dt.month)
-    overall_monthly_mean = float(monthly_complete["revenue_brl"].mean())
+    # Per-day seasonal index: divide each complete month by its own
+    # length first (Feb 2017/2018 = 28 days, Nov = 30, Jan = 31).
+    mc = monthly_complete.copy()
+    mc["days"] = [calendar.monthrange(d.year, d.month)[1]
+                  for d in mc["period_start"]]
+    mc["revenue_per_day"] = mc["revenue_brl"] / mc["days"]
+    overall_per_day = float(mc["revenue_brl"].sum() / mc["days"].sum())
     month_index = (
-        monthly_complete.groupby("month")["revenue_brl"]
+        mc.groupby("month")["revenue_per_day"]
         .agg(["mean", "count"])
-        .assign(seasonal_index=lambda d: d["mean"] / overall_monthly_mean)
+        .assign(seasonal_index=lambda d: d["mean"] / overall_per_day)
     )
     monthly_q = monthly_complete.assign(
         quarter=monthly_complete["period_start"].dt.quarter
@@ -166,7 +181,7 @@ def main():
                     f"n={c}", ha="center", fontsize=8)
     ax.axhline(1.0, color="#c0392b", linestyle="--", linewidth=1,
                label="Overall monthly mean (= 1.0)")
-    ax.set_title("F3 — Seasonal index by calendar month (monthly mean / overall mean)")
+    ax.set_title("F3 — Seasonal index by calendar month (per-day basis)")
     ax.set_ylabel("Seasonal index")
     ax.set_ylim(0, max(v for v in idx if not np.isnan(v)) * 1.25)
     ax.legend(fontsize=8)
@@ -249,7 +264,9 @@ def main():
     lines.append("")
     lines.append(f"- Peak month: **{peak_month['period_start'].strftime('%B %Y')}** "
                  f"(BRL {peak_month['revenue_brl']:,.2f}).")
-    lines.append("- Seasonal index (calendar-month mean / overall monthly mean):")
+    lines.append("- Seasonal index (per-day: mean daily revenue in the month / "
+                 "overall mean daily revenue, complete months only — so month "
+                 "length does not distort it; trend still confounds it):")
     for m in month_index.index:
         lines.append(f"  - {pd.Timestamp(year=2017, month=int(m), day=1).strftime('%b')}: "
                      f"{month_index.loc[m, 'seasonal_index']:.3f} "

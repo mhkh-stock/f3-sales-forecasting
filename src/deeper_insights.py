@@ -72,7 +72,8 @@ def section_error_growth(rev, backtest):
     ms = np.array([by_horizon[int(h)] for h in hs])
     slope, intercept = np.polyfit(hs, ms, 1)  # MAPE pp per horizon week
     mape_h13 = float(slope * 13 + intercept)
-    total = 3180782.67  # reported 13-week total, plain naive
+    forecast = json.loads((OUTPUTS / "forecast.json").read_text())
+    total = forecast["models"]["plain_naive"]["total_13wk_brl"]
     band = total * mape_h13 / 100.0
     # stored per-horizon MAPEs for the other models (cross-checked in
     # validation.json to 0.00 pp; not refit here — see the report)
@@ -90,6 +91,10 @@ def section_error_growth(rev, backtest):
         "honest_band_half_width_brl": round(band, 2),
         "honest_band_low_brl": round(total - band, 2),
         "honest_band_high_brl": round(total + band, 2),
+        "honest_band_method": ("rough planning band, not a prediction "
+                               "interval: extrapolated horizon-13 MAPE "
+                               "(a mean absolute error, not a quantile) "
+                               "applied to the 13-week total"),
         "holt_mape_h1_pct": backtest["models"]["holt"]["mape_by_horizon_pct"]["1"],
         "holt_mape_h8_pct": backtest["models"]["holt"]["mape_by_horizon_pct"]["8"],
         "holt_growth_h8_over_h1": round(
@@ -293,8 +298,8 @@ def section_interval_width(forecast):
     total_width = round(pn["total_upper_90_brl"]
                         - pn["total_lower_90_brl"], 2)
     # first week whose lower bound is under 10% of the point forecast
-    first_thin = next(w["horizon"] for w in weeks
-                      if w["lower_90_brl"] < 0.10 * w["point_brl"])
+    first_thin = next((w["horizon"] for w in weeks
+                       if w["lower_90_brl"] < 0.10 * w["point_brl"]), None)
     return {
         "week1_width_brl": w1["interval_width_brl"],
         "week13_width_brl": w13["interval_width_brl"],
@@ -332,7 +337,16 @@ def section_what_would_change(rev, weekly_rows, monthly_rows, memo):
     # November 2017: the four Monday-start weeks in the weekly series
     nov_weeks = [v for d, v in weekly_rows if d.startswith("2017-11")]
     nov_month = [v for d, v in monthly_rows if d.startswith("2017-11")][0]
-    mean_monthly = float(np.mean([v for _, v in monthly_rows]))
+    # Complete months only: Aug 2018 is a 1-19 Aug partial month and
+    # must not drag the monthly mean (it did in the first version:
+    # index 1.508 instead of the diagnostics 1.514 on the old basis).
+    # Per-day basis, matching src/diagnose.py: Nov 2017 has 30 days.
+    import calendar as _cal
+    complete = [(d, v) for d, v in monthly_rows if d != "2018-08-01"]
+    total_days = sum(_cal.monthrange(int(d[:4]), int(d[5:7]))[1]
+                     for d, _ in complete)
+    mean_daily = sum(v for _, v in complete) / total_days
+    mean_monthly = float(np.mean([v for _, v in complete]))
     # the forecast's two November weeks (starting 5 and 12 Nov 2018)
     nov_week_mean = float(np.mean(nov_weeks))
     nov_whatif = round(2 * (nov_week_mean - last_week), 2)
@@ -353,7 +367,8 @@ def section_what_would_change(rev, weekly_rows, monthly_rows, memo):
         "nov_2017_weekly_mean_brl": round(nov_week_mean, 2),
         "nov_2017_weeks_in_series": len(nov_weeks),
         "novembers_in_data": novembers_in_data,
-        "nov_2017_seasonal_index": round(float(nov_month) / mean_monthly, 3),
+        "nov_2017_seasonal_index": round(
+            (float(nov_month) / 30) / mean_daily, 3),
         "mean_monthly_brl": round(mean_monthly, 2),
         "nov_whatif_delta_13wk_total_brl": nov_whatif,
         "nov_whatif_delta_pct": round(nov_whatif / total * 100, 2),

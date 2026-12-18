@@ -36,6 +36,18 @@ Method
   Lower bounds are clipped at zero (revenue cannot be negative) and
   the clip is counted. No model ships a point forecast without its
   interval.
+- Total (13-week) interval: NOT the sum of the weekly bounds. Summing
+  weekly 90% bounds assumes every week lands at its bound together
+  and is not a 90% interval for the total (my 18 Dec 2026 review
+  caught exactly that in the first published version). Under the
+  same cumulative-shock assumption behind sqrt(h) — a shock in week
+  i persists in every later week, so it enters the 13-week total
+  with weight (14 - i) — the total's half-width is
+  1.645 * sigma * sqrt(sum of weights^2) = 1.645 * sigma * sqrt(819).
+  The sum of weekly bounds is kept in the JSON as a labelled
+  diagnostic only. Split total intervals use the same formula, so
+  split intervals do not add up to the total interval (only the
+  point totals do) — that is expected: split shocks partly cancel.
 - Splits (plain naive only — the selected model; Holt/SARIMA are
   total-level comparisons): a split is forecast at weekly grain only
   if it passes BOTH gates — mean weekly revenue >= BRL 5,000 AND at
@@ -98,6 +110,20 @@ def build_split_series():
     series total (must sum to BRL 13,312,577.43). Returns
     (category_df, region_df) indexed by Monday-start week.
     """
+    if not F1_DB.exists():
+        # Fresh-clone route: the F1 database is not part of this repo,
+        # so rebuild the splits from the committed split CSVs (the
+        # same numbers, verified against the series total by caller).
+        print("F1 DB not found — using committed split CSVs")
+        out = []
+        for fname in ("category_weekly_series.csv",
+                      "region_weekly_series.csv"):
+            df = pd.read_csv(DATA / fname, parse_dates=["period_start"])
+            df = df.set_index("period_start")
+            df.columns = ["uncategorised" if str(c).startswith("Unnamed")
+                          or c == "" else c for c in df.columns]
+            out.append(df.fillna(0.0))
+        return out[0], out[1]
     con = sqlite3.connect(f"file:{F1_DB}?mode=ro", uri=True)
     weeks = pd.date_range(SERIES_START, periods=85, freq="W-MON")
 
@@ -119,7 +145,11 @@ def build_split_series():
         piv = agg.pivot(index="wk", columns="g", values="rev")
         piv = piv.reindex(weeks).fillna(0.0)
         piv.index.name = "period_start"
-        return piv
+        # Orders with no category name arrive as an empty/NaN column;
+        # name it honestly instead of shipping a blank CSV header.
+        piv.columns = ["uncategorised" if (c is None or str(c) in ("", "nan"))
+                       else c for c in piv.columns]
+        return piv.round(2)
 
     cat = _weekly("JOIN dim_product p ON p.product_id = f.product_id",
                   "p.product_category_name")
@@ -161,19 +191,45 @@ def residual_sigma_fit(fit):
 
 
 def make_intervals(point, sigma, horizon):
-    """90% residual-based intervals, widening as sqrt(horizon)."""
+    """90% residual-based intervals, widening as sqrt(horizon).
+
+    Point forecasts are clipped at zero first (revenue cannot be
+    negative — a declining Holt/SARIMA variant must not ship a
+    negative week), then lower bounds are clipped at zero. Both
+    clips are counted by the caller via the returned count of
+    clipped lower bounds; point clips are visible as point == 0.
+    """
+    if sigma < 0 or not np.isfinite(sigma):
+        raise ValueError(f"residual sigma must be finite and >= 0, got {sigma}")
     out = []
     n_clipped = 0
     for h in range(1, horizon + 1):
+        pt = max(float(point[h - 1]), 0.0)
         half = Z90 * sigma * np.sqrt(h)
-        lo = float(point[h - 1] - half)
-        hi = float(point[h - 1] + half)
+        lo = pt - half
+        hi = pt + half
         if lo < 0:
             lo = 0.0
             n_clipped += 1
-        out.append((round(float(point[h - 1]), 2), round(lo, 2),
-                    round(hi, 2)))
+        out.append((round(pt, 2), round(lo, 2), round(hi, 2)))
     return out, n_clipped
+
+
+def total_interval(total, sigma, horizon=HORIZON):
+    """90% interval for the horizon TOTAL, cumulative-shock form.
+
+    Weekly half-widths grow as sqrt(h), i.e. forecast error variance
+    grows linearly because shocks accumulate. A shock in week i then
+    stays in every later week's level, so in the horizon total it
+    carries weight (horizon + 1 - i). Total error variance is
+    sigma^2 * sum(weights^2); for 13 weeks sum(weights^2) = 819.
+    This is deliberately NOT sum(weekly lower) .. sum(weekly upper).
+    """
+    if sigma < 0 or not np.isfinite(sigma):
+        raise ValueError(f"residual sigma must be finite and >= 0, got {sigma}")
+    weights_sq = sum(k * k for k in range(1, horizon + 1))
+    half = Z90 * sigma * np.sqrt(weights_sq)
+    return round(max(total - half, 0.0), 2), round(total + half, 2)
 
 
 def main():
@@ -265,17 +321,25 @@ def main():
                 "point_brl": pt, "lower_90_brl": lo, "upper_90_brl": hi,
                 "interval_width_brl": round(hi - lo, 2),
             })
+        total = round(sum(w["point_brl"] for w in weeks_out), 2)
+        tot_lo, tot_hi = total_interval(total, sigma)
         block = {
             "model": name,
             "weeks": weeks_out,
-            "total_13wk_brl": round(sum(w["point_brl"] for w in weeks_out), 2),
-            "total_lower_90_brl": round(sum(w["lower_90_brl"] for w in weeks_out), 2),
-            "total_upper_90_brl": round(sum(w["upper_90_brl"] for w in weeks_out), 2),
-            "interval_method": ("90% residual-based: half-width = 1.645 * "
-                                "sigma * sqrt(horizon), sigma = std of the "
-                                "model's in-sample one-step-ahead residuals "
-                                "(plain naive: std of first differences); "
-                                "lower bounds clipped at 0"),
+            "total_13wk_brl": total,
+            "total_lower_90_brl": tot_lo,
+            "total_upper_90_brl": tot_hi,
+            "sum_of_weekly_bounds_brl": [
+                round(sum(w["lower_90_brl"] for w in weeks_out), 2),
+                round(sum(w["upper_90_brl"] for w in weeks_out), 2)],
+            "interval_method": ("90% residual-based: weekly half-width = "
+                                "1.645 * sigma * sqrt(horizon), sigma = std "
+                                "of the model's in-sample one-step-ahead "
+                                "residuals (plain naive: std of first "
+                                "differences); lower bounds clipped at 0. "
+                                "Total interval half-width = 1.645 * sigma "
+                                "* sqrt(819) (cumulative-shock weights "
+                                "13..1), NOT the sum of weekly bounds"),
             "residual_sigma_brl": round(sigma, 2),
             "lower_bounds_clipped_to_zero": clipped,
         }
@@ -337,8 +401,13 @@ def main():
                            "lower_90_brl": iv[i][1],
                            "upper_90_brl": iv[i][2]} for i in range(HORIZON)],
                 "total_13wk_brl": round(sum(v[0] for v in iv), 2),
-                "total_lower_90_brl": round(sum(v[1] for v in iv), 2),
-                "total_upper_90_brl": round(sum(v[2] for v in iv), 2),
+                "total_lower_90_brl": total_interval(
+                    round(sum(v[0] for v in iv), 2), sigma)[0],
+                "total_upper_90_brl": total_interval(
+                    round(sum(v[0] for v in iv), 2), sigma)[1],
+                "sum_of_weekly_bounds_brl": [
+                    round(sum(v[1] for v in iv), 2),
+                    round(sum(v[2] for v in iv), 2)],
                 "mean_weekly_brl": round(float(s.mean()), 2),
                 "zero_weeks": int((s == 0).sum()),
                 "lower_bounds_clipped_to_zero": clipped,
@@ -355,8 +424,13 @@ def main():
                        "lower_90_brl": iv[i][1],
                        "upper_90_brl": iv[i][2]} for i in range(HORIZON)],
             "total_13wk_brl": round(sum(v[0] for v in iv), 2),
-            "total_lower_90_brl": round(sum(v[1] for v in iv), 2),
-            "total_upper_90_brl": round(sum(v[2] for v in iv), 2),
+            "total_lower_90_brl": total_interval(
+                round(sum(v[0] for v in iv), 2), sigma)[0],
+            "total_upper_90_brl": total_interval(
+                round(sum(v[0] for v in iv), 2), sigma)[1],
+            "sum_of_weekly_bounds_brl": [
+                round(sum(v[1] for v in iv), 2),
+                round(sum(v[2] for v in iv), 2)],
             "mean_weekly_brl": round(float(other_s.mean()), 2),
             "zero_weeks": int((other_s == 0).sum()),
             "lower_bounds_clipped_to_zero": clipped,

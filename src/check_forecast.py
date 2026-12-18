@@ -111,11 +111,17 @@ def main():
               abs(blk["total_13wk_brl"]
                   - sum(w["point_brl"] for w in wks)) <= TOL_BRL,
               f"{blk['total_13wk_brl']:,.2f}")
-        check(f"{name}: total lower/upper reconcile to their weeks",
+        # Total interval: cumulative-shock form (18 Dec 2026 fix).
+        # Summing weekly bounds is NOT a 90% interval for the total;
+        # that sum is stored only as a labelled diagnostic.
+        _half = Z90 * blk["residual_sigma_brl"] * math.sqrt(819)
+        check(f"{name}: total interval = 1.645*sigma*sqrt(819) form",
               abs(blk["total_lower_90_brl"]
-                  - sum(w["lower_90_brl"] for w in wks)) <= TOL_BRL
+                  - max(blk["total_13wk_brl"] - _half, 0.0)) <= 1.00
               and abs(blk["total_upper_90_brl"]
-                      - sum(w["upper_90_brl"] for w in wks)) <= TOL_BRL)
+                      - (blk["total_13wk_brl"] + _half)) <= 1.00
+              and abs(blk["sum_of_weekly_bounds_brl"][0]
+                      - sum(w["lower_90_brl"] for w in wks)) <= TOL_BRL)
 
     # ---- plain naive recomputed from scratch ----
     naive = fc["models"]["plain_naive"]

@@ -125,10 +125,14 @@ def main():
           close(hb["median_per_origin_mape_pct"]["holt"], 19.24, 0.005)
           and close(hb["median_per_origin_mape_pct"]["plain_naive"],
                     20.03, 0.005))
+    # Holt tolerance is 0.03pp, not 0.005: the ETS optimiser lands
+    # slightly differently on PyPI-wheel scipy/numpy builds than on
+    # the system builds the published 23.99% came from (24.01% in a
+    # fresh pip venv, 18 Dec 2026 review; ranking unchanged).
     check("holdout vs backtest: mean per-origin MAPE favours naive "
-          "(21.92% vs 23.99%)",
+          "(21.92% vs 23.99% published; 24.01% on pip-wheel builds)",
           close(hb["mean_per_origin_mape_pct"]["plain_naive"], 21.92, 0.005)
-          and close(hb["mean_per_origin_mape_pct"]["holt"], 23.99, 0.005))
+          and close(hb["mean_per_origin_mape_pct"]["holt"], 23.99, 0.03))
     check("holdout vs backtest: worst origin is 70",
           hb["worst_origin"] == 70, str(hb["worst_origin"]))
     check("holdout vs backtest: worst origin naive 59.01%, Holt 58.08%",
@@ -238,10 +242,10 @@ def main():
     check("interval width: week-13 interval is BRL 0.00 - 491,263.58",
           close(iw["week13_lower_brl"], 0.0)
           and close(iw["week13_upper_brl"], 491263.58))
-    check("interval width: total interval width BRL 4,492,012.76 "
-          "(141.2% of the total)",
-          close(iw["total_interval_width_brl"], 4492012.76)
-          and close(iw["total_interval_width_as_pct_of_total"], 141.2,
+    check("interval width: total interval width BRL 3,914,463.06 "
+          "(123.1% of the total)",
+          close(iw["total_interval_width_brl"], 3914463.06)
+          and close(iw["total_interval_width_as_pct_of_total"], 123.1,
                     0.05))
     check("interval width: first week with lower under 10% of point "
           "is week 11",
@@ -279,8 +283,8 @@ def main():
           and ww["nov_2017_weeks_in_series"] == 4)
     check("what would change: exactly 1 November in the data",
           ww["novembers_in_data"] == 1)
-    check("what would change: Nov 2017 seasonal index 1.508",
-          close(ww["nov_2017_seasonal_index"], 1.508, 0.0005))
+    check("what would change: Nov 2017 seasonal index 1.532 (per-day)",
+          close(ww["nov_2017_seasonal_index"], 1.532, 0.0005))
     check("what would change: November what-if is +BRL 13,295.32 "
           "(+0.42%)",
           close(ww["nov_whatif_delta_13wk_total_brl"], 13295.32)
@@ -351,7 +355,7 @@ def main():
                     "6 of the 8 rising windows",
                     "7 of the 9 falling windows", "51.8%",
                     "BRL 361,999.56", "BRL 1,648,218.00",
-                    "200.8%", "141.2%", "BRL 4,492,012.76",
+                    "200.8%", "123.1%", "BRL 3,914,463.06",
                     "BRL 13,295.32", "(+0.42%)", "2.63 cycles",
                     "BRL 335,259.47", "BRL 3,362,679.32"):
         check(f"report quotes the recomputed value: {snippet}",

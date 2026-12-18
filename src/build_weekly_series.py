@@ -220,25 +220,32 @@ def main():
         lambda k: f"{k[0]}-{k[1]:02d}",
         complete_fn=lambda k: k != (2018, 8),  # Aug 2018 = 1-19 Aug only
     )
+    # Stub/tail rows are fragments (gaps = zero-order weeks omitted,
+    # edges partial), so every stub row is flagged complete=FALSE —
+    # the first version wrongly flagged them TRUE.
     write_series(
         DATA / "weekly_series_2016_stub.csv", stub_weeks,
         lambda k: k.isoformat(),
         lambda k: f"{k.isocalendar()[0]}-W{k.isocalendar()[1]:02d}",
+        complete_fn=lambda k: False,
     )
     write_series(
         DATA / "monthly_series_2016_stub.csv", stub_months,
         lambda k: f"{k[0]}-{k[1]:02d}-01",
         lambda k: f"{k[0]}-{k[1]:02d}",
+        complete_fn=lambda k: False,
     )
     write_series(
         DATA / "weekly_series_tail_stub.csv", tail_weeks,
         lambda k: k.isoformat(),
         lambda k: f"{k.isocalendar()[0]}-W{k.isocalendar()[1]:02d}",
+        complete_fn=lambda k: False,
     )
     write_series(
         DATA / "monthly_series_tail_stub.csv", tail_months,
         lambda k: f"{k[0]}-{k[1]:02d}-01",
         lambda k: f"{k[0]}-{k[1]:02d}",
+        complete_fn=lambda k: False,
     )
 
     tail_rows = [r for r in rows if TAIL_START <= r[0] <= TAIL_END]
@@ -246,7 +253,9 @@ def main():
           f"(revenue BRL {sum(r[2] for r in tail_rows):,.2f})")
 
     manifest = {
-        "source_db": str(F1_DB),
+        # Relative label only — never ship a local absolute path.
+        "source_db": "f1-ecommerce-revenue-cohort-churn/powerbi/f1_powerbi.db "
+                     "(sibling Flagship 1 repo, not part of this repo)", 
         "source_db_sha256": sha256(F1_DB),
         "basis": "restated: SUM(price) excluding order_status canceled/unavailable",
         "all_status_revenue_brl": 13591643.70,

@@ -47,7 +47,7 @@ files (2016 fragment BRL 44,726.06 + truncated tail BRL 137,097.25).
 - **Trend:** OLS slope **BRL 2,428.35/week**; second-half mean
   BRL 212,362.73 vs first-half BRL 99,547.14 (**+113.3%**).
 - **Seasonality:** peak month **Nov 2017 (BRL 1,003,862.14)**; Nov
-  seasonal index **1.514**; Q4 quarterly mean highest (BRL 802,075).
+  seasonal index **1.532** (per-day basis); Q4 quarterly mean highest (BRL 802,075).
   Only Jan–Jul have two yearly observations — the seasonal pattern is
   indicative, not proven.
 - **Stationarity (ADF, statsmodels 0.15.0, real test):** level p = 0.5797
@@ -174,3 +174,10 @@ Flagship 3 is the forecasting shape recruiters name (Master Plan §4) and
 the natural sequel to Flagship 1: same real data, same restated basis,
 one story from "what happened" to "what happens next". The daily market
 watch keeps revalidating the exact stack before each phase builds.
+- 18 Dec 2026 review (after publish): I re-tested with variant
+  inputs and fixed the summed-bounds total interval (now
+  BRL 1,223,551.14 – 5,138,014.20), the per-day seasonal index
+  (Nov 1.532), builder-dropped SARIMA caveat, zero/negative variant
+  guards, stub completeness flags and the missing reportlab pin;
+  added src/check_robustness.py (45 checks). Full sweep:
+  1,358 checks, 0 failures across ten check scripts.

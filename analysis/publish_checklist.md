@@ -40,3 +40,6 @@ Owner: `mhkh-stock` · Visibility: public · LICENSE: proprietary
   reported as cross-check only.
 - Streamlit app run live locally; NO hosted deployment claimed.
 - Forecast interval width is a headline finding, not hidden.
+- [x] 18 Dec 2026 review: variant-input re-test, total-interval
+  correction, per-day seasonal index, robustness checks added;
+  full sweep 1,358 checks, 0 failures (10 scripts)

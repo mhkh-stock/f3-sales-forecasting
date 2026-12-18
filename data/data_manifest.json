@@ -1,5 +1,5 @@
 {
-  "source_db": "/home/hatch/workspace/your_files/github-profile-growth/projects/flagships/f1-ecommerce-revenue-cohort-churn/powerbi/f1_powerbi.db",
+  "source_db": "f1-ecommerce-revenue-cohort-churn/powerbi/f1_powerbi.db (sibling Flagship 1 repo, not part of this repo)",
   "source_db_sha256": "63f4c1f7ab8bf1a4e22fbebc8a1c59b97acbf1ced60171990ab680ad94ebd9aa",
   "basis": "restated: SUM(price) excluding order_status canceled/unavailable",
   "all_status_revenue_brl": 13591643.7,

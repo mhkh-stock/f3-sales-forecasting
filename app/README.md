@@ -41,8 +41,7 @@ verified by `src/check_app.py`, and both app files passed `py_compile`.
 
 ## Live run proven (12 Dec 2026)
 
-First live run, in a dedicated venv (`~/workspace/.venvs/f3-streamlit`,
-Python 3.12.3; the shared build venv was not touched):
+First live run, in a dedicated venv (Python 3.12.3):
 `pip install -r requirements.txt` resolved **streamlit 1.68.0** with the
 pinned pandas 2.1.4 / numpy 1.26.4 / matplotlib 3.8.4 / statsmodels
 0.15.0. Served headless at `http://127.0.0.1:8502/` — root HTTP 200,
@@ -69,8 +68,8 @@ Two defects found by the live run and fixed/flagged:
    with the pinned numpy 1.26.4).
 2. **Truncated metric (fixed in `app/streamlit_app.py`):** the
    "90% interval (total)" metric overflowed its column
-   (`BRL 935,732.49 – B…`). It now shows whole-BRL values
-   (`935,732 – 5,427,745`, label carries the unit); exact values remain
+   (`BRL 1,223,551.14 – B…`). It now shows whole-BRL values
+   (`1,223,551 – 5,138,014`, label carries the unit); exact values remain
    in the model-comparison table below it.
 
 3. **Unpinned SciPy drifts the Holt numbers (fixed 12 Dec 2026 —
@@ -90,3 +89,9 @@ Known cosmetic notes: Streamlit 1.68 logs a `use_container_width`
 deprecation warning (kept for the `streamlit>=1.30` floor in
 requirements; revisit when the floor is raised), and the local-run
 toolbar (Stop/Deploy) is visible in the screenshots.
+
+Note (18 Dec 2026): I corrected the 13-week total interval after
+these screenshots were taken (now BRL 1,223,551.14 – 5,138,014.20).
+The app reads the corrected JSON live, so running it shows the new
+values; the screenshot PNGs still show the pre-correction interval
+and are queued for regeneration.

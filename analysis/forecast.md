@@ -13,13 +13,13 @@ recomputed by `src/check_forecast.py`.
 
 | model | 13-week total | 90% interval (total) | week-1 width | week-13 width |
 |---|---:|---:|---:|---:|
-| plain_naive (reported) | 3,180,782.67 | 935,732.49 – 5,427,745.25 | 136,782.40 | 491,263.58 |
-| holt (comparison) | 3,570,464.10 | 1,390,238.98 – 5,750,689.23 | 132,719.80 | 478,528.06 |
-| sarima (comparison) | 3,175,594.03 | 1,143,910.84 – 5,207,277.24 | 123,677.41 | 445,925.25 |
+| plain_naive (reported) | 3,180,782.67 | 1,223,551.14 – 5,138,014.20 | 136,782.40 | 491,263.58 |
+| holt (comparison) | 3,570,464.10 | 1,671,364.54 – 5,469,563.66 | 132,719.80 | 478,528.06 |
+| sarima (comparison) | 3,175,594.03 | 1,405,883.23 – 4,945,304.83 | 123,677.41 | 445,925.25 |
 
 All three models agree the quarter is roughly **BRL 3.2–3.6 million**,
 but the intervals are wide: even the reported forecast could plausibly
-be as low as BRL 935,732.49 or as high as BRL 5,427,745.25. That width
+be as low as BRL 1,223,551.14 or as high as BRL 5,138,014.20. That width
 is the honest story of an 85-week series — the backtest already showed
 error roughly doubling from 1 week out (14.02% MAPE) to 8 weeks out
 (28.98% MAPE), and a 13-week horizon is further still.
@@ -51,10 +51,10 @@ Week 13's lower bound is clipped at zero (revenue cannot be negative)
 from BRL 136,782.40 in week 1 to BRL 491,263.58 in week 13 (3.6x):
 **the last three weeks (29 Oct – 12 Nov) are the most uncertain**,
 with lower bounds under BRL 18,000 and upper bounds near BRL 490,000.
-For stocking, that means: plan the first 4–5 weeks on the point
-forecast with confidence, and treat weeks 10–13 as a range to plan
-around, not a number to order against (the stocking memo, Phase C
-block 2, works from exactly this).
+For stocking, that means: even week 1 is a range (width 55.9% of the
+point), so order the early weeks in stages and treat weeks 10–13 as
+a range to plan around, not a number to order against (the stocking
+memo, Phase C block 2, works from exactly this).
 
 ## What the intervals mean (the method, in plain English)
 
@@ -66,7 +66,16 @@ deviation of week-to-week changes, BRL 41,578.90; Holt BRL 40,343.96;
 SARIMA BRL 37,595.26). The sqrt(horizon) is why the interval widens:
 uncertainty compounds the further out you look, it does not stay flat.
 The same method is used for all three models so their widths are
-directly comparable.
+directly comparable. The 13-week **total** interval uses the same
+cumulative-shock logic: a shock in week i persists in every later
+week, so it enters the total with weight (14 − i), giving a total
+half-width of 1.645 × sigma × sqrt(819). Correction (my 18 Dec 2026
+review): the first published version summed the 13 weekly bounds and
+called that the total's 90% interval (BRL 935,732.49 – 5,427,745.25
+for plain naive). That sum assumes every week lands at its bound
+together and is not a 90% interval for the total; the corrected
+interval is BRL 1,223,551.14 – 5,138,014.20, and the summed bounds
+are kept in `outputs/forecast.json` only as a labelled diagnostic.
 
 ## Comparisons: Holt and SARIMA
 
@@ -125,18 +134,18 @@ BRL 2,094.48/week) — it is folded into `other_categories`, not dropped.
 
 | category | 13-week total (BRL) | 90% interval (total, BRL) |
 |---|---:|---:|
-| beleza_saude | 410,167.42 | 120,665.72 – 699,915.56 |
-| utilidades_domesticas | 270,875.28 | 111,616.73 – 430,133.83 |
-| relogios_presentes | 257,586.81 | 18,492.40 – 582,403.62 |
-| esporte_lazer | 254,279.87 | 57,362.57 – 456,419.35 |
-| cama_mesa_banho | 243,360.78 | 28,031.43 – 500,358.00 |
-| automotivo | 237,312.79 | 68,360.90 – 406,586.41 |
-| moveis_decoracao | 168,248.34 | 17,753.46 – 352,298.07 |
-| informatica_acessorios | 147,970.29 | 4,294.25 – 399,330.44 |
-| brinquedos | 63,973.52 | 496.12 – 209,352.25 |
-| cool_stuff | 57,121.22 | 0.00 – 203,030.26 |
-| ferramentas_jardim | 53,080.43 | 0.00 – 229,465.24 |
-| other_categories (63 thin categories) | 1,016,805.92 | 174,046.22 – 1,927,208.36 |
+| beleza_saude | 410,167.42 | 157,780.40 – 662,554.44 |
+| utilidades_domesticas | 270,875.28 | 132,152.07 – 409,598.49 |
+| relogios_presentes | 257,586.81 | 0.00 – 540,520.62 |
+| esporte_lazer | 254,279.87 | 78,204.97 – 430,354.77 |
+| cama_mesa_banho | 243,360.78 | 19,501.67 – 467,219.89 |
+| automotivo | 237,312.79 | 89,865.89 – 384,759.69 |
+| moveis_decoracao | 168,248.34 | 7,930.61 – 328,566.07 |
+| informatica_acessorios | 147,970.29 | 0.00 – 366,919.20 |
+| brinquedos | 63,973.52 | 0.00 – 190,606.62 |
+| cool_stuff | 57,121.22 | 0.00 – 184,216.24 |
+| ferramentas_jardim | 53,080.43 | 0.00 – 206,721.57 |
+| other_categories (63 thin categories) | 1,016,805.92 | 223,793.90 – 1,809,817.94 |
 
 `other_categories` is the largest single line (32% of the total) —
 that is itself a finding: a third of next quarter's revenue sits in
@@ -152,19 +161,21 @@ Same gates. **7 of 27 states pass**; the other 20 are aggregated into
 
 | state | 13-week total (BRL) | 90% interval (total, BRL) |
 |---|---:|---:|
-| SP | 1,493,488.75 | 672,660.39 – 2,314,317.11 |
-| RJ | 443,407.12 | 66,722.40 – 862,781.03 |
-| MG | 340,103.14 | 27,605.69 – 751,924.33 |
-| SC | 154,711.31 | 21,926.87 – 304,786.63 |
-| RS | 135,791.11 | 8,157.89 – 319,455.16 |
-| PR | 130,725.27 | 8,403.33 – 303,181.27 |
-| BA | 89,601.20 | 2,164.48 – 247,739.85 |
-| other_states (20 thin states) | 392,954.77 | 25,856.64 – 906,622.94 |
+| SP | 1,493,488.75 | 778,500.85 – 2,208,476.65 |
+| RJ | 443,407.12 | 78,108.74 – 808,705.50 |
+| MG | 340,103.14 | 0.00 – 698,822.68 |
+| SC | 154,711.31 | 23,987.23 – 285,435.39 |
+| RS | 135,791.11 | 0.00 – 295,772.87 |
+| PR | 130,725.27 | 0.00 – 280,944.20 |
+| BA | 89,601.20 | 0.00 – 227,348.92 |
+| other_states (20 thin states) | 392,954.77 | 0.00 – 840,388.77 |
 
 São Paulo alone is 47% of the forecast — the quarter is a São Paulo
-story with a long tail. Only SP's interval stays comfortably above
-zero at the total level; every other state's lower bound is small,
-because a single state's weekly revenue is noisy.
+story with a long tail. Only SP, RJ and SC have total-interval lower
+bounds above zero; the other states' intervals reach zero, because a
+single state's weekly revenue is noisy. Split point totals sum
+exactly to the reported total; split intervals deliberately do not
+add up to the total interval, because split shocks partly cancel.
 
 ## The missing-2018-Q4 caveat, in plain English
 
@@ -174,7 +185,7 @@ from 23 Aug 2018 because the extract was truncated, not because demand
 collapsed. So this 13-week forecast runs into genuinely unseen
 territory: the weeks it covers (late Aug to mid-Nov 2018) include the
 run-up to November, and November 2017 was the biggest month in the
-whole series (BRL 1,003,862.14, seasonal index 1.514). If a November
+whole series (BRL 1,003,862.14, seasonal index 1.532 (per-day basis)). If a November
 spike happened again in 2018, none of these three models would catch
 it — plain naive is flat by construction, Holt only extends the trend,
 and SARIMA's seasonal signal rests on a single November. The forecast

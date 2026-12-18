@@ -59,7 +59,7 @@ no 2018 Q4 in the data to validate against.
 - `items` — fact rows in the period
 - `avg_order_value_brl` — revenue / orders
 - `freight_brl` — SUM(freight_value), kept separate
-- `complete` — TRUE = full period; FALSE = partial (only 2018-08 monthly)
+- `complete` — TRUE = full period; FALSE = partial/fragment (2018-08 monthly, and every 2016/tail stub row)
 
 ## Rebuild
 
@@ -69,4 +69,10 @@ python3 src/checks.py                # 48 checks, must be 0 failures
 python3 src/diagnose.py              # diagnostics + charts + summary
 ```
 
-No `.db` file is shipped (see `.gitignore`) — rebuild from the scripts.
+No `.db` file is shipped (see `.gitignore`). Rebuilding from scratch
+needs my Flagship 1 database and raw Olist CSVs from the sibling
+Flagship 1 repo, which are not part of this repo; the committed CSVs
+here are the published record. The category split CSV names the
+no-category column `uncategorised` (folded into `other_categories`
+in the forecast, never dropped), and split values are rounded to
+cents.

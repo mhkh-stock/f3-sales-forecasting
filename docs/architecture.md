@@ -13,7 +13,7 @@ flowchart LR
     G --> J[outputs/*.json<br/>verified outputs]
     I --> J
     J --> K[app/streamlit_app.py<br/>reads verified JSON only]
-    J --> L[7 check scripts<br/>1,234 checks, 0 failures]
+    J --> L[10 check scripts<br/>1,358 checks, 0 failures]
 ```
 
 Rules the diagram enforces:

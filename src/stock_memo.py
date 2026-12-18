@@ -143,7 +143,7 @@ def aggregate_run_rates(rows, cols, window):
 
 
 def flag_for(name, ratio, is_other):
-    if is_other:
+    if is_other or ratio is None:
         return "WATCH"
     if ratio >= STOCK_UP_MIN:
         return "STOCK UP"
@@ -160,6 +160,9 @@ def reason_for(name, flag, ratio, fw, run8, width_share, is_other, n_thin):
             f"order line. Order the named splits only; review this "
             f"aggregate monthly."
         )
+    if ratio is None:
+        return ("Recent run-rate is zero, so no ratio can be formed — "
+                "watch-list until real sales appear.")
     pct = abs(ratio - 1.0) * 100.0
     if flag == "STOCK UP":
         base = (
@@ -178,7 +181,7 @@ def reason_for(name, flag, ratio, fw, run8, width_share, is_other, n_thin):
             f"{brl(run8)}/week pace — order to the forecast, re-check "
             f"weekly."
         )
-    if width_share >= WIDE_INTERVAL_SHARE:
+    if width_share is not None and width_share >= WIDE_INTERVAL_SHARE:
         base += (
             " Very wide interval — stage orders in small batches, "
             "re-check weekly."
@@ -193,8 +196,10 @@ def build_split(name, split, run8, run4, is_other, n_thin):
     fw = total / FORECAST_WEEKS
     # plain naive is flat: the weekly point must equal total / 13
     assert abs(split["weeks"][0]["point_brl"] - fw) < 0.02, name
-    ratio = fw / run8 if run8 > 0 else math.inf
-    width_share = (upper - lower) / total if total > 0 else math.inf
+    # Zero run-rate / zero total variants: ratio is undefined, not
+    # infinity — Infinity is not valid JSON and must never ship.
+    ratio = fw / run8 if run8 > 0 else None
+    width_share = (upper - lower) / total if total > 0 else None
     flag = flag_for(name, ratio, is_other)
     return {
         "name": name,
@@ -205,8 +210,10 @@ def build_split(name, split, run8, run4, is_other, n_thin):
         "forecast_weekly_brl": round(fw, 2),
         "recent_8wk_run_rate_brl": round(run8, 2),
         "recent_4wk_run_rate_brl": round(run4, 2),
-        "ratio_forecast_vs_recent": round(ratio, 3),
-        "interval_width_share": round(width_share, 3),
+        "ratio_forecast_vs_recent": (round(ratio, 3)
+                                     if ratio is not None else None),
+        "interval_width_share": (round(width_share, 3)
+                                 if width_share is not None else None),
         "flag": flag,
         "reason": reason_for(
             name, flag, ratio, fw, run8, width_share, is_other, n_thin
@@ -266,7 +273,7 @@ def main():
     # --- reorder-priority ranking (named splits only, ratio descending) --
     def rank(splits):
         named = [s for s in splits if not s["name"].startswith("other_")]
-        named.sort(key=lambda s: -s["ratio_forecast_vs_recent"])
+        named.sort(key=lambda s: -(s["ratio_forecast_vs_recent"] or 0))
         for i, s in enumerate(named, start=1):
             s["reorder_priority"] = i
         for s in splits:
@@ -328,6 +335,8 @@ def main():
         },
         "categories": categories,
         "regions": regions,
+        "sarima_phase_b_caveat": (
+            "Phase B SARIMA AIC picks used statsmodels' default loglikelihood_burn - a parameter-count tie-break, not a real AIC comparison, because the default burn (106 states) exceeds the 85 observations and zeroes the likelihood. The Phase C refit with loglikelihood_burn=0 gives AIC 2040.37 / log-likelihood -1016.19 for the picked (1, 1, 1)x(0, 1, 1, 52) entry; see analysis/forecast.md. The backtest MAPEs are real forecasts measured against real actuals, so they stand."),
     }
     (OUTPUTS / "stocking_memo.json").write_text(
         json.dumps(result, indent=2, ensure_ascii=False) + "\n"
@@ -387,7 +396,7 @@ def main():
 def build_chart(categories):
     """Forecast weekly rate vs recent 8-week run-rate, by category."""
     named = [s for s in categories if not s["name"].startswith("other_")]
-    named.sort(key=lambda s: -s["ratio_forecast_vs_recent"])
+    named.sort(key=lambda s: -(s["ratio_forecast_vs_recent"] or 0))
     names = [s["name"].replace("_", " ") for s in named]
     fw = [s["forecast_weekly_brl"] for s in named]
     r8 = [s["recent_8wk_run_rate_brl"] for s in named]
@@ -570,7 +579,7 @@ def build_pdf(result, categories, regions):
         "because the extract was cut off, not because demand collapsed. "
         "So this forecast runs into genuinely unseen territory. "
         "November 2017 was the biggest month in the whole series "
-        "(BRL 1,003,862.14, seasonal index 1.514). If a November spike "
+        "(BRL 1,003,862.14, seasonal index 1.532, per-day basis). If a November spike "
         "happened again in 2018, none of these models would catch it: "
         "plain naive is flat by construction, Holt only extends the "
         "trend, and SARIMA's seasonal signal rests on a single November. "

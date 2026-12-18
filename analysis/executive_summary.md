@@ -17,7 +17,7 @@ basis, 85 weekly points (2017-01-02 → 2018-08-13), series revenue
 
 The honest 13-week forecast (20 Aug – 12 Nov 2018) is
 **BRL 3,180,782.67**, with a 90% interval of
-**BRL 935,732.49 – 5,427,745.25** — and the width of that interval is
+**BRL 1,223,551.14 – 5,138,014.20** — and the width of that interval is
 the finding, not a footnote: by week 13 the interval is about twice
 the forecast point itself.
 
@@ -49,13 +49,14 @@ the forecast point itself.
 - The source extract **ends 19 Aug 2018** (truncation, not a demand
   collapse). There is no 2018 Q4 in the data to validate against.
 - Only Jan–Jul have two yearly observations; the seasonal pattern
-  (Nov index 1.514) is indicative, not proven.
+  (Nov index 1.532 (per-day)) is indicative, not proven.
 - The deeper-insights honest band is **BRL 2.05M–4.31M**; plan stock
   to the band, not the point.
 
 ## Proof
 
-1,234 checks, 0 failures across seven check scripts (full sweep
-13 Dec 2026), plus this Phase F prep check. The Streamlit app runs
+1,358 checks, 0 failures across ten check scripts after my
+18 Dec 2026 review (which corrected the total interval from a
+summed-bounds figure to BRL 1,223,551.14 – 5,138,014.20). The Streamlit app runs
 live locally on the verified outputs only (5 pages, 0 exceptions);
 no hosted deployment is claimed.

@@ -137,12 +137,16 @@
         }
       ],
       "total_13wk_brl": 3180782.67,
-      "total_lower_90_brl": 935732.49,
-      "total_upper_90_brl": 5427745.25,
-      "interval_method": "90% residual-based: half-width = 1.645 * sigma * sqrt(horizon), sigma = std of the model's in-sample one-step-ahead residuals (plain naive: std of first differences); lower bounds clipped at 0",
+      "total_lower_90_brl": 1223551.14,
+      "total_upper_90_brl": 5138014.2,
+      "interval_method": "90% residual-based: weekly half-width = 1.645 * sigma * sqrt(horizon), sigma = std of the model's in-sample one-step-ahead residuals (plain naive: std of first differences); lower bounds clipped at 0. Total interval half-width = 1.645 * sigma * sqrt(819) (cumulative-shock weights 13..1), NOT the sum of weekly bounds",
       "residual_sigma_brl": 41578.9,
       "lower_bounds_clipped_to_zero": 1,
-      "selection": "SELECTED on the 17-origin rolling backtest (overall MAPE 21.92%); reported forecast"
+      "selection": "SELECTED on the 17-origin rolling backtest (overall MAPE 21.92%); reported forecast",
+      "sum_of_weekly_bounds_brl": [
+        935732.49,
+        5427745.25
+      ]
     },
     "holt": {
       "model": "holt",
@@ -253,12 +257,16 @@
         }
       ],
       "total_13wk_brl": 3570464.1,
-      "total_lower_90_brl": 1390238.98,
-      "total_upper_90_brl": 5750689.23,
-      "interval_method": "90% residual-based: half-width = 1.645 * sigma * sqrt(horizon), sigma = std of the model's in-sample one-step-ahead residuals (plain naive: std of first differences); lower bounds clipped at 0",
+      "total_lower_90_brl": 1671364.54,
+      "total_upper_90_brl": 5469563.66,
+      "interval_method": "90% residual-based: weekly half-width = 1.645 * sigma * sqrt(horizon), sigma = std of the model's in-sample one-step-ahead residuals (plain naive: std of first differences); lower bounds clipped at 0. Total interval half-width = 1.645 * sigma * sqrt(819) (cumulative-shock weights 13..1), NOT the sum of weekly bounds",
       "residual_sigma_brl": 40343.96,
       "lower_bounds_clipped_to_zero": 0,
-      "selection": "comparison \u2014 holdout MAPE 18.19% (beats the 20.56% bar)"
+      "selection": "comparison \u2014 holdout MAPE 18.19% (beats the 20.56% bar)",
+      "sum_of_weekly_bounds_brl": [
+        1390238.98,
+        5750689.23
+      ]
     },
     "sarima": {
       "model": "sarima",
@@ -369,9 +377,9 @@
         }
       ],
       "total_13wk_brl": 3175594.03,
-      "total_lower_90_brl": 1143910.84,
-      "total_upper_90_brl": 5207277.24,
-      "interval_method": "90% residual-based: half-width = 1.645 * sigma * sqrt(horizon), sigma = std of the model's in-sample one-step-ahead residuals (plain naive: std of first differences); lower bounds clipped at 0",
+      "total_lower_90_brl": 1405883.23,
+      "total_upper_90_brl": 4945304.83,
+      "interval_method": "90% residual-based: weekly half-width = 1.645 * sigma * sqrt(horizon), sigma = std of the model's in-sample one-step-ahead residuals (plain naive: std of first differences); lower bounds clipped at 0. Total interval half-width = 1.645 * sigma * sqrt(819) (cumulative-shock weights 13..1), NOT the sum of weekly bounds",
       "residual_sigma_brl": 37595.26,
       "lower_bounds_clipped_to_zero": 0,
       "selection": "comparison \u2014 holdout MAPE 16.95% (beats the 20.56% bar). NOTE: Phase B's SARIMA was fit with the default loglikelihood_burn, which zeroes the likelihood on this series (see src/forecast.py); its MAPEs are real forecasts but its grid pick was a parameter-count tie-break. This Phase C SARIMA is refit with loglikelihood_burn=0, so its AIC comparison is real.",
@@ -386,7 +394,11 @@
         "(2, 1, 0)x(0, 1, 1, 52)": 2055.92,
         "(0, 1, 1)x(1, 1, 0, 52)": 2049.72
       },
-      "grid_failures": []
+      "grid_failures": [],
+      "sum_of_weekly_bounds_brl": [
+        1143910.84,
+        5207277.24
+      ]
     }
   },
   "by_category": {
@@ -410,7 +422,7 @@
     ],
     "splits_excluded": [
       {
-        "name": "",
+        "name": "uncategorised",
         "mean_weekly_brl": 2094.48,
         "zero_weeks": 2,
         "total_brl": 178030.89,
@@ -934,11 +946,15 @@
           }
         ],
         "total_13wk_brl": 237312.79,
-        "total_lower_90_brl": 68360.9,
-        "total_upper_90_brl": 406586.41,
+        "total_lower_90_brl": 89865.89,
+        "total_upper_90_brl": 384759.69,
         "mean_weekly_brl": 6819.28,
         "zero_weeks": 1,
-        "lower_bounds_clipped_to_zero": 1
+        "lower_bounds_clipped_to_zero": 1,
+        "sum_of_weekly_bounds_brl": [
+          68360.9,
+          406586.41
+        ]
       },
       "beleza_saude": {
         "weeks": [
@@ -1022,11 +1038,15 @@
           }
         ],
         "total_13wk_brl": 410167.42,
-        "total_lower_90_brl": 120665.72,
-        "total_upper_90_brl": 699915.56,
+        "total_lower_90_brl": 157780.4,
+        "total_upper_90_brl": 662554.44,
         "mean_weekly_brl": 14457.17,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 1
+        "lower_bounds_clipped_to_zero": 1,
+        "sum_of_weekly_bounds_brl": [
+          120665.72,
+          699915.56
+        ]
       },
       "brinquedos": {
         "weeks": [
@@ -1110,11 +1130,15 @@
           }
         ],
         "total_13wk_brl": 63973.52,
-        "total_lower_90_brl": 496.12,
-        "total_upper_90_brl": 209352.25,
+        "total_lower_90_brl": 0.0,
+        "total_upper_90_brl": 190606.62,
         "mean_weekly_brl": 5556.33,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 12
+        "lower_bounds_clipped_to_zero": 12,
+        "sum_of_weekly_bounds_brl": [
+          496.12,
+          209352.25
+        ]
       },
       "cama_mesa_banho": {
         "weeks": [
@@ -1198,11 +1222,15 @@
           }
         ],
         "total_13wk_brl": 243360.78,
-        "total_lower_90_brl": 28031.43,
-        "total_upper_90_brl": 500358.0,
+        "total_lower_90_brl": 19501.67,
+        "total_upper_90_brl": 467219.89,
         "mean_weekly_brl": 12054.54,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 8
+        "lower_bounds_clipped_to_zero": 8,
+        "sum_of_weekly_bounds_brl": [
+          28031.43,
+          500358.0
+        ]
       },
       "cool_stuff": {
         "weeks": [
@@ -1287,10 +1315,14 @@
         ],
         "total_13wk_brl": 57121.22,
         "total_lower_90_brl": 0.0,
-        "total_upper_90_brl": 203030.26,
+        "total_upper_90_brl": 184216.24,
         "mean_weekly_brl": 7259.75,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 13
+        "lower_bounds_clipped_to_zero": 13,
+        "sum_of_weekly_bounds_brl": [
+          0.0,
+          203030.26
+        ]
       },
       "esporte_lazer": {
         "weeks": [
@@ -1374,11 +1406,15 @@
           }
         ],
         "total_13wk_brl": 254279.87,
-        "total_lower_90_brl": 57362.57,
-        "total_upper_90_brl": 456419.35,
+        "total_lower_90_brl": 78204.97,
+        "total_upper_90_brl": 430354.77,
         "mean_weekly_brl": 11406.03,
         "zero_weeks": 1,
-        "lower_bounds_clipped_to_zero": 3
+        "lower_bounds_clipped_to_zero": 3,
+        "sum_of_weekly_bounds_brl": [
+          57362.57,
+          456419.35
+        ]
       },
       "ferramentas_jardim": {
         "weeks": [
@@ -1463,10 +1499,14 @@
         ],
         "total_13wk_brl": 53080.43,
         "total_lower_90_brl": 0.0,
-        "total_upper_90_brl": 229465.24,
+        "total_upper_90_brl": 206721.57,
         "mean_weekly_brl": 5622.92,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 13
+        "lower_bounds_clipped_to_zero": 13,
+        "sum_of_weekly_bounds_brl": [
+          0.0,
+          229465.24
+        ]
       },
       "informatica_acessorios": {
         "weeks": [
@@ -1550,11 +1590,15 @@
           }
         ],
         "total_13wk_brl": 147970.29,
-        "total_lower_90_brl": 4294.25,
-        "total_upper_90_brl": 399330.44,
+        "total_lower_90_brl": 0.0,
+        "total_upper_90_brl": 366919.2,
         "mean_weekly_brl": 10572.29,
         "zero_weeks": 1,
-        "lower_bounds_clipped_to_zero": 11
+        "lower_bounds_clipped_to_zero": 11,
+        "sum_of_weekly_bounds_brl": [
+          4294.25,
+          399330.44
+        ]
       },
       "moveis_decoracao": {
         "weeks": [
@@ -1638,11 +1682,15 @@
           }
         ],
         "total_13wk_brl": 168248.34,
-        "total_lower_90_brl": 17753.46,
-        "total_upper_90_brl": 352298.07,
+        "total_lower_90_brl": 7930.61,
+        "total_upper_90_brl": 328566.07,
         "mean_weekly_brl": 8431.29,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 8
+        "lower_bounds_clipped_to_zero": 8,
+        "sum_of_weekly_bounds_brl": [
+          17753.46,
+          352298.07
+        ]
       },
       "relogios_presentes": {
         "weeks": [
@@ -1726,11 +1774,15 @@
           }
         ],
         "total_13wk_brl": 257586.81,
-        "total_lower_90_brl": 18492.4,
-        "total_upper_90_brl": 582403.62,
+        "total_lower_90_brl": 0.0,
+        "total_upper_90_brl": 540520.62,
         "mean_weekly_brl": 13953.23,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 9
+        "lower_bounds_clipped_to_zero": 9,
+        "sum_of_weekly_bounds_brl": [
+          18492.4,
+          582403.62
+        ]
       },
       "utilidades_domesticas": {
         "weeks": [
@@ -1814,11 +1866,15 @@
           }
         ],
         "total_13wk_brl": 270875.28,
-        "total_lower_90_brl": 111616.73,
-        "total_upper_90_brl": 430133.83,
+        "total_lower_90_brl": 132152.07,
+        "total_upper_90_brl": 409598.49,
         "mean_weekly_brl": 7242.85,
         "zero_weeks": 1,
-        "lower_bounds_clipped_to_zero": 0
+        "lower_bounds_clipped_to_zero": 0,
+        "sum_of_weekly_bounds_brl": [
+          111616.73,
+          430133.83
+        ]
       },
       "other_categories": {
         "weeks": [
@@ -1902,12 +1958,16 @@
           }
         ],
         "total_13wk_brl": 1016805.92,
-        "total_lower_90_brl": 174046.22,
-        "total_upper_90_brl": 1927208.36,
+        "total_lower_90_brl": 223793.9,
+        "total_upper_90_brl": 1809817.94,
         "mean_weekly_brl": 53242.87,
         "zero_weeks": 0,
         "lower_bounds_clipped_to_zero": 6,
-        "note": "aggregate of the 63 category splits below the weekly-grain threshold"
+        "note": "aggregate of the 63 category splits below the weekly-grain threshold",
+        "sum_of_weekly_bounds_brl": [
+          174046.22,
+          1927208.36
+        ]
       }
     }
   },
@@ -2151,11 +2211,15 @@
           }
         ],
         "total_13wk_brl": 89601.2,
-        "total_lower_90_brl": 2164.48,
-        "total_upper_90_brl": 247739.85,
+        "total_lower_90_brl": 0.0,
+        "total_upper_90_brl": 227348.92,
         "mean_weekly_brl": 5944.05,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 11
+        "lower_bounds_clipped_to_zero": 11,
+        "sum_of_weekly_bounds_brl": [
+          2164.48,
+          247739.85
+        ]
       },
       "MG": {
         "weeks": [
@@ -2239,11 +2303,15 @@
           }
         ],
         "total_13wk_brl": 340103.14,
-        "total_lower_90_brl": 27605.69,
-        "total_upper_90_brl": 751924.33,
+        "total_lower_90_brl": 0.0,
+        "total_upper_90_brl": 698822.68,
         "mean_weekly_brl": 18279.11,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 9
+        "lower_bounds_clipped_to_zero": 9,
+        "sum_of_weekly_bounds_brl": [
+          27605.69,
+          751924.33
+        ]
       },
       "PR": {
         "weeks": [
@@ -2327,11 +2395,15 @@
           }
         ],
         "total_13wk_brl": 130725.27,
-        "total_lower_90_brl": 8403.33,
-        "total_upper_90_brl": 303181.27,
+        "total_lower_90_brl": 0.0,
+        "total_upper_90_brl": 280944.2,
         "mean_weekly_brl": 7880.5,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 10
+        "lower_bounds_clipped_to_zero": 10,
+        "sum_of_weekly_bounds_brl": [
+          8403.33,
+          303181.27
+        ]
       },
       "RJ": {
         "weeks": [
@@ -2415,11 +2487,15 @@
           }
         ],
         "total_13wk_brl": 443407.12,
-        "total_lower_90_brl": 66722.4,
-        "total_upper_90_brl": 862781.03,
+        "total_lower_90_brl": 78108.74,
+        "total_upper_90_brl": 808705.5,
         "mean_weekly_brl": 21022.54,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 6
+        "lower_bounds_clipped_to_zero": 6,
+        "sum_of_weekly_bounds_brl": [
+          66722.4,
+          862781.03
+        ]
       },
       "RS": {
         "weeks": [
@@ -2503,11 +2579,15 @@
           }
         ],
         "total_13wk_brl": 135791.11,
-        "total_lower_90_brl": 8157.89,
-        "total_upper_90_brl": 319455.16,
+        "total_lower_90_brl": 0.0,
+        "total_upper_90_brl": 295772.87,
         "mean_weekly_brl": 8647.91,
         "zero_weeks": 1,
-        "lower_bounds_clipped_to_zero": 10
+        "lower_bounds_clipped_to_zero": 10,
+        "sum_of_weekly_bounds_brl": [
+          8157.89,
+          319455.16
+        ]
       },
       "SC": {
         "weeks": [
@@ -2591,11 +2671,15 @@
           }
         ],
         "total_13wk_brl": 154711.31,
-        "total_lower_90_brl": 21926.87,
-        "total_upper_90_brl": 304786.63,
+        "total_lower_90_brl": 23987.23,
+        "total_upper_90_brl": 285435.39,
         "mean_weekly_brl": 6020.48,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 7
+        "lower_bounds_clipped_to_zero": 7,
+        "sum_of_weekly_bounds_brl": [
+          21926.87,
+          304786.63
+        ]
       },
       "SP": {
         "weeks": [
@@ -2679,11 +2763,15 @@
           }
         ],
         "total_13wk_brl": 1493488.75,
-        "total_lower_90_brl": 672660.39,
-        "total_upper_90_brl": 2314317.11,
+        "total_lower_90_brl": 778500.85,
+        "total_upper_90_brl": 2208476.65,
         "mean_weekly_brl": 59647.99,
         "zero_weeks": 0,
-        "lower_bounds_clipped_to_zero": 0
+        "lower_bounds_clipped_to_zero": 0,
+        "sum_of_weekly_bounds_brl": [
+          672660.39,
+          2314317.11
+        ]
       },
       "other_states": {
         "weeks": [
@@ -2767,12 +2855,16 @@
           }
         ],
         "total_13wk_brl": 392954.77,
-        "total_lower_90_brl": 25856.64,
-        "total_upper_90_brl": 906622.94,
+        "total_lower_90_brl": 0.0,
+        "total_upper_90_brl": 840388.77,
         "mean_weekly_brl": 29175.99,
         "zero_weeks": 0,
         "lower_bounds_clipped_to_zero": 10,
-        "note": "aggregate of the 20 region (customer state) splits below the weekly-grain threshold"
+        "note": "aggregate of the 20 region (customer state) splits below the weekly-grain threshold",
+        "sum_of_weekly_bounds_brl": [
+          25856.64,
+          906622.94
+        ]
       }
     }
   },

@@ -2,7 +2,7 @@
 
 **Forecast window:** 13 weeks, 20 Aug – 12 Nov 2018 (Monday-start weeks).
 **Reported forecast:** plain naive, **BRL 3,180,782.67** for the 13 weeks
-(90% interval BRL 935,732.49 – BRL 5,427,745.25). Holt
+(90% interval BRL 1,223,551.14 – BRL 5,138,014.20). Holt
 (BRL 3,570,464.10) and SARIMA (BRL 3,175,594.03) are comparisons only.
 Every number in this memo is recomputed from `outputs/forecast.json`
 and the split series by `src/stock_memo.py` and checked by
@@ -15,13 +15,13 @@ quoted verbatim.
 
 Next quarter's sales are forecast at about **BRL 3.18 million**.
 But read the range, not just the number: the honest answer is
-"somewhere between BRL 0.94 million and BRL 5.43 million". The
+"somewhere between BRL 1.22 million and BRL 5.14 million". The
 forecast is plain naive — it repeats the last observed week
 (BRL 244,675.59, week starting 13 Aug 2018) flat for all 13 weeks.
 The point forecast never moves; only the uncertainty grows. The
 week-1 interval is BRL 136,782.40 wide; by week 13 it is
-BRL 491,263.58 wide (3.6×). **Plan the first 4–5 weeks on the point
-forecast with confidence, and treat weeks 10–13 as a range to plan
+BRL 491,263.58 wide (3.6×). **Even week 1 is a range, so order the
+early weeks in stages, and treat weeks 10–13 as a range to plan
 around, not a number to order against.**
 
 One more piece of context before the flags: the last week itself was
@@ -60,18 +60,18 @@ weekly revenue over the **last 8 weeks of real data (25 Jun – 13 Aug
 
 | category | 13-week total (BRL) | share | forecast /week (BRL) | recent 8-week run-rate (BRL) | ratio | interval width | flag |
 |---|---:|---:|---:|---:|---:|---:|:--|
-| other_categories | 1,016,805.92 | 32.0% | 78,215.84 | 76,325.36 | 1.02 | 172% | WATCH |
-| beleza_saude | 410,167.42 | 12.9% | 31,551.34 | 27,453.77 | 1.15 | 141% | STOCK UP |
-| utilidades_domesticas | 270,875.28 | 8.5% | 20,836.56 | 15,565.98 | 1.34 | 118% | STOCK UP |
-| relogios_presentes | 257,586.81 | 8.1% | 19,814.37 | 21,986.86 | 0.90 | 219% | WATCH |
-| esporte_lazer | 254,279.87 | 8.0% | 19,559.99 | 13,577.22 | 1.44 | 157% | STOCK UP |
-| cama_mesa_banho | 243,360.78 | 7.7% | 18,720.06 | 14,745.95 | 1.27 | 194% | STOCK UP |
-| automotivo | 237,312.79 | 7.5% | 18,254.83 | 11,706.89 | 1.56 | 142% | STOCK UP |
-| moveis_decoracao | 168,248.34 | 5.3% | 12,942.18 | 11,659.60 | 1.11 | 199% | STOCK UP |
-| informatica_acessorios | 147,970.29 | 4.7% | 11,382.33 | 10,917.31 | 1.04 | 267% | WATCH |
-| brinquedos | 63,973.52 | 2.0% | 4,921.04 | 4,230.47 | 1.16 | 326% | STOCK UP |
-| cool_stuff | 57,121.22 | 1.8% | 4,393.94 | 4,868.70 | 0.90 | 355% | WATCH |
-| ferramentas_jardim | 53,080.43 | 1.7% | 4,083.11 | 5,848.28 | 0.70 | 432% | HOLD |
+| other_categories | 1,016,805.92 | 32.0% | 78,215.84 | 76,325.36 | 1.02 | 156% | WATCH |
+| beleza_saude | 410,167.42 | 12.9% | 31,551.34 | 27,453.77 | 1.15 | 123% | STOCK UP |
+| utilidades_domesticas | 270,875.28 | 8.5% | 20,836.56 | 15,565.98 | 1.34 | 102% | STOCK UP |
+| relogios_presentes | 257,586.81 | 8.1% | 19,814.37 | 21,986.86 | 0.90 | 210% | WATCH |
+| esporte_lazer | 254,279.87 | 8.0% | 19,559.99 | 13,577.22 | 1.44 | 138% | STOCK UP |
+| cama_mesa_banho | 243,360.78 | 7.7% | 18,720.06 | 14,745.95 | 1.27 | 184% | STOCK UP |
+| automotivo | 237,312.79 | 7.5% | 18,254.83 | 11,706.89 | 1.56 | 124% | STOCK UP |
+| moveis_decoracao | 168,248.34 | 5.3% | 12,942.18 | 11,659.60 | 1.11 | 191% | STOCK UP |
+| informatica_acessorios | 147,970.29 | 4.7% | 11,382.33 | 10,917.31 | 1.04 | 248% | WATCH |
+| brinquedos | 63,973.52 | 2.0% | 4,921.04 | 4,230.47 | 1.16 | 298% | STOCK UP |
+| cool_stuff | 57,121.22 | 1.8% | 4,393.94 | 4,868.70 | 0.90 | 322% | WATCH |
+| ferramentas_jardim | 53,080.43 | 1.7% | 4,083.11 | 5,848.28 | 0.70 | 389% | HOLD |
 
 **7 STOCK UP, 1 HOLD, 4 WATCH** (of 12 lines, including the watch-list).
 
@@ -134,14 +134,14 @@ sales would have you stock.
 
 | state | 13-week total (BRL) | share | forecast /week (BRL) | recent 8-week run-rate (BRL) | ratio | interval width | flag |
 |---|---:|---:|---:|---:|---:|---:|:--|
-| SP | 1,493,488.75 | 47.0% | 114,883.75 | 87,692.01 | 1.31 | 110% | STOCK UP |
-| RJ | 443,407.12 | 13.9% | 34,108.24 | 24,922.62 | 1.37 | 180% | STOCK UP |
-| other_states | 392,954.77 | 12.4% | 30,227.29 | 43,294.45 | 0.70 | 224% | WATCH |
-| MG | 340,103.14 | 10.7% | 26,161.78 | 24,101.67 | 1.08 | 213% | WATCH |
-| SC | 154,711.31 | 4.9% | 11,900.87 | 8,086.47 | 1.47 | 183% | STOCK UP |
-| RS | 135,791.11 | 4.3% | 10,445.47 | 11,082.43 | 0.94 | 229% | WATCH |
-| PR | 130,725.27 | 4.1% | 10,055.79 | 10,959.92 | 0.92 | 226% | WATCH |
-| BA | 89,601.20 | 2.8% | 6,892.40 | 8,746.83 | 0.79 | 274% | HOLD |
+| SP | 1,493,488.75 | 47.0% | 114,883.75 | 87,692.01 | 1.31 | 96% | STOCK UP |
+| RJ | 443,407.12 | 13.9% | 34,108.24 | 24,922.62 | 1.37 | 165% | STOCK UP |
+| other_states | 392,954.77 | 12.4% | 30,227.29 | 43,294.45 | 0.70 | 214% | WATCH |
+| MG | 340,103.14 | 10.7% | 26,161.78 | 24,101.67 | 1.08 | 206% | WATCH |
+| SC | 154,711.31 | 4.9% | 11,900.87 | 8,086.47 | 1.47 | 169% | STOCK UP |
+| RS | 135,791.11 | 4.3% | 10,445.47 | 11,082.43 | 0.94 | 218% | WATCH |
+| PR | 130,725.27 | 4.1% | 10,055.79 | 10,959.92 | 0.92 | 215% | WATCH |
+| BA | 89,601.20 | 2.8% | 6,892.40 | 8,746.83 | 0.79 | 254% | HOLD |
 
 **3 STOCK UP, 1 HOLD, 4 WATCH** (of 8 lines, including the watch-list).
 
@@ -212,7 +212,7 @@ the extract was cut off, not because demand collapsed. So this
 13-week forecast runs into genuinely unseen territory: the weeks it
 covers (late Aug to mid-Nov 2018) include the run-up to November, and
 November 2017 was the biggest month in the whole series
-(BRL 1,003,862.14, seasonal index 1.514). If a November spike happened
+(BRL 1,003,862.14, seasonal index 1.532 (per-day basis)). If a November spike happened
 again in 2018, **none of these three models would catch it** — plain
 naive is flat by construction, Holt only extends the trend, and
 SARIMA's seasonal signal rests on a single November. The forecast is

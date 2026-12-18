@@ -16,19 +16,19 @@ real F1 Olist fact data (restated basis: revenue excluding `canceled` /
 ## Seasonality
 
 - Peak month: **November 2017** (BRL 1,003,862.14).
-- Seasonal index (calendar-month mean / overall monthly mean):
-  - Jan: 0.803 (n=2 year(s))
-  - Feb: 0.816 (n=2 year(s))
-  - Mar: 1.017 (n=2 year(s))
-  - Apr: 1.016 (n=2 year(s))
-  - May: 1.128 (n=2 year(s))
-  - Jun: 0.975 (n=2 year(s))
-  - Jul: 1.033 (n=2 year(s))
-  - Aug: 0.857 (n=1 year(s))
-  - Sep: 0.937 (n=1 year(s))
-  - Oct: 0.995 (n=1 year(s))
-  - Nov: 1.514 (n=1 year(s))
-  - Dec: 1.119 (n=1 year(s))
+- Seasonal index (per-day: mean daily revenue in the month / overall mean daily revenue, complete months only — so month length does not distort it; trend still confounds it):
+  - Jan: 0.787 (n=2 year(s))
+  - Feb: 0.885 (n=2 year(s))
+  - Mar: 0.997 (n=2 year(s))
+  - Apr: 1.028 (n=2 year(s))
+  - May: 1.105 (n=2 year(s))
+  - Jun: 0.987 (n=2 year(s))
+  - Jul: 1.012 (n=2 year(s))
+  - Aug: 0.839 (n=1 year(s))
+  - Sep: 0.949 (n=1 year(s))
+  - Oct: 0.975 (n=1 year(s))
+  - Nov: 1.532 (n=1 year(s))
+  - Dec: 1.096 (n=1 year(s))
 - Quarterly mean revenue (BRL): Q1: 582,967, Q2: 689,442, Q3: 639,998, Q4: 802,075.
 - Honest limit: only Jan–Jul have two yearly observations; Aug–Dec rest on 2017 alone (Aug 2018 is partial and excluded from the index), so the seasonal pattern is indicative, not proven, until a longer series exists. The Q4 (Nov) spike is the clearest seasonal signal.
 

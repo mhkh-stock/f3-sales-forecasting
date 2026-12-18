@@ -205,10 +205,21 @@ def sarima_best(train, h, loglikelihood_burn=None):
     return best
 
 
+def total_interval(total, sigma, horizon=13):
+    """Total interval, cumulative-shock weights (see forecast.py).
+
+    Half-width = 1.645 * sigma * sqrt(sum(k^2, k=1..13)) =
+    1.645 * sigma * sqrt(819). NOT the sum of weekly bounds.
+    """
+    half = Z90 * sigma * math.sqrt(sum(k * k for k in range(1, horizon + 1)))
+    return round(max(total - half, 0.0), 2), round(total + half, 2)
+
+
 def interval_weeks(points, sigma):
     """90% residual intervals, half-width 1.645*sigma*sqrt(h), clip at 0."""
     out, n_clipped = [], 0
     for i, pt in enumerate(points):
+        pt = max(float(pt), 0.0)
         half = Z90 * sigma * math.sqrt(i + 1)
         lo, hi = pt - half, pt + half
         if lo < 0:
@@ -492,10 +503,12 @@ def section_forecast(rev):
                                     0.05 if name == "plain_naive" else 0.60),
             "total_lower_90_brl": diff2(
                 stored["total_lower_90_brl"],
-                round(sum(w["lower_90_brl"] for w in iv), 2), 0.60),
+                total_interval(round(sum(w["point_brl"] for w in iv), 2),
+                               sigma)[0], 0.60),
             "total_upper_90_brl": diff2(
                 stored["total_upper_90_brl"],
-                round(sum(w["upper_90_brl"] for w in iv), 2), 0.60),
+                total_interval(round(sum(w["point_brl"] for w in iv), 2),
+                               sigma)[1], 0.60),
             "residual_sigma_brl": diff2(stored["residual_sigma_brl"],
                                         round(sigma, 2), 0.05),
             "lower_bounds_clipped_to_zero": {
@@ -542,8 +555,7 @@ def section_forecast(rev):
             sigma = std_ddof1(np.diff(np.asarray(series, dtype=float)))
             iv, clipped = interval_weeks([last] * FORECAST_WEEKS, sigma)
             rec_total = round(sum(w["point_brl"] for w in iv), 2)
-            rec_lo = round(sum(w["lower_90_brl"] for w in iv), 2)
-            rec_hi = round(sum(w["upper_90_brl"] for w in iv), 2)
+            rec_lo, rec_hi = total_interval(rec_total, sigma)
             total_sum += rec_total
             week_diffs = [{
                 "horizon": i + 1,

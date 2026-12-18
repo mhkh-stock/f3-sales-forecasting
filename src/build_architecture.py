@@ -21,7 +21,7 @@ ARROWS = [(0, 1), (1, 2), (1, 3), (3, 4), (4, 5), (5, 6), (5, 7), (6, 7)]
 fig, ax = plt.subplots(figsize=(12, 5.2))
 ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
 ax.set_title("Flagship 3 — Sales Forecasting architecture\n"
-             "1,234 checks, 0 failures · app reads verified outputs only",
+             "1,358 checks, 0 failures · app reads verified outputs only",
              fontsize=13, weight="bold")
 centers = []
 for x, y, label in BOXES:

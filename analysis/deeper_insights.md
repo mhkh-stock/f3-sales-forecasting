@@ -38,7 +38,7 @@ Two cautions, stated plainly. First, the extrapolation is a straight
 line through eight noisy points, not a law — it is a second lens, not
 a replacement for the prediction interval. Second, the 90%
 prediction interval is *wider* than this band
-(BRL 935,732.49 – 5,427,745.25): the interval already assumes the
+(BRL 1,223,551.14 – 5,138,014.20): the interval already assumes the
 error keeps compounding (its half-width grows with √horizon), while
 the MAPE extrapolation only carries the average error rate forward.
 The interval is the honest statement; the MAPE band is the
@@ -131,8 +131,8 @@ twice as wide as the number it surrounds. Week 13's interval is
 **BRL 0.00 – 491,263.58** — the lower bound has been clipped at
 zero, so the honest statement for that week is "somewhere between
 nothing and double the forecast". The total-level interval is
-**BRL 935,732.49 – 5,427,745.25**, a width of
-**BRL 4,492,012.76 — 141.2% of the total itself**. Holt (3.61×)
+**BRL 1,223,551.14 – 5,138,014.20**, a width of
+**BRL 3,914,463.06 — 123.1% of the total itself**. Holt (3.61×)
 and SARIMA (3.61×) widen at the same rate; no model escapes it.
 
 In plain language for whoever places the order: the first 4–5
@@ -166,7 +166,7 @@ case — it is already computed, not a new model.
 
 **2. A real Q4 2018 would matter — but barely for this total.**
 November 2017 was the biggest month in the series
-(BRL 1,003,862.14, 1.508× the BRL 665,628.87 monthly mean), and
+(BRL 1,003,862.14, 1.532× on a per-day basis (complete-month mean BRL 663,193.14)), and
 its four Monday-start weeks averaged BRL 251,323.25. Only two of
 the 13 forecast weeks fall in November (starting 5 and 12 Nov),
 and the flat forecast (BRL 244,675.59/week) already sits near the

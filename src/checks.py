@@ -235,9 +235,14 @@ def main():
           and summary["adf_first_difference"]["stationary_at_5pct"] is True)
     mc = monthly[monthly["complete"].astype(str).str.upper() == "TRUE"].copy()
     mc = mc.assign(month=mc["period_start"].dt.month)
-    nov_idx = float(mc[mc["month"] == 11]["revenue_brl"].mean()
-                    / mc["revenue_brl"].mean())
-    check("Nov seasonal index recomputed = 1.514",
+    # Per-day basis (18 Dec 2026 fix): Nov has 30 days, Feb 28 — the
+    # old monthly-mean index marked short months down for their length.
+    import calendar as _cal
+    mc["days"] = [_cal.monthrange(d.year, d.month)[1]
+                  for d in mc["period_start"]]
+    nov_idx = float((mc[mc["month"] == 11]["revenue_brl"] / 30).mean()
+                    / (mc["revenue_brl"].sum() / mc["days"].sum()))
+    check("Nov seasonal index recomputed = 1.532 (per-day)",
           abs(nov_idx - summary["seasonal_index_by_month"]["11"]) <= 0.001,
           f"{nov_idx:.3f}")
     check("peak month = 2017-11, BRL 1,003,862.14",

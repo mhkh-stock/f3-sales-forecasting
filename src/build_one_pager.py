@@ -134,8 +134,8 @@ SECTIONS = [
         "forecasts against real actuals.",
     ]),
     ("Proof", [
-        f"{checks_line} across seven check scripts (full sweep 13 Dec 2026), plus "
-        "Phase F prep and one-pager checks. The Streamlit app runs live locally on "
+        f"{checks_line} across ten check scripts after my 18 Dec 2026 review. "
+        "The Streamlit app runs live locally on "
         "the verified outputs only (5 pages, 0 exceptions); no hosted deployment "
         "is claimed. Every number on this page is generated from the verified JSON "
         "outputs by src/build_one_pager.py and re-checked by src/check_one_pager.py.",

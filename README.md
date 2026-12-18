@@ -7,11 +7,24 @@
 > 13-week forecast with prediction intervals, the stocking memo, the
 > independent validation, the deeper insights, the live Streamlit app,
 > the executive summary and the one-pager are all built and verified.
-> Final review 17 Dec 2026: full sweep re-run — **1,313 checks,
-> 0 failures** across nine check scripts, no drift.
+> I then re-tested the whole project on 18 Dec 2026 with variant
+> inputs (zero/negative weeks, date gaps, split sums, interval
+> arithmetic) and fixed what I found — see "My 18 Dec 2026 review"
+> below. Full sweep after the fixes: **1,358 checks, 0 failures**
+> across ten check scripts.
 
-**Business question:** What will next quarter's sales be — and where will
-we over/under-stock?
+I am Muhammad Hashir. I built this project to answer one business
+question with real data and honest uncertainty:
+
+**What will next quarter's sales be — and where will we
+over/under-stock?**
+
+My answer: **BRL 3,180,782.67** for the 13 weeks starting
+20 Aug 2018, with a 90% interval of **BRL 1,223,551.14 –
+5,138,014.20**. The simple plain-naive model won my rolling-origin
+backtest (21.92% MAPE) against Holt, SARIMA and the baselines, so I
+report it — and I report the width of the interval as part of the
+answer, not as a footnote.
 
 **Tools:** Python (pandas, statsmodels) · SQLite · Streamlit ·
 Matplotlib
@@ -25,7 +38,7 @@ Matplotlib
   to F1's restated total **BRL 13,494,400.74** with the two stub files.
 - **Diagnostics (real computed numbers):** trend **+BRL 2,428/week**
   (second half +113.3% vs first half); peak month **Nov 2017
-  (BRL 1,003,862.14)**, Nov seasonal index **1.514**; ADF level p = 0.58
+  (BRL 1,003,862.14)**, Nov seasonal index **1.532** (per-day basis); ADF level p = 0.58
   (non-stationary) → first difference p ≈ 0.00 (stationary).
 - **Holdout baselines (last 8 weeks):** seasonal-naive MAPE **45.83%**,
   plain naive MAPE **20.56%** — plain naive wins, because trend dominates
@@ -40,8 +53,10 @@ Matplotlib
   horizon 1–8 weeks): plain naive wins the backtest at **21.92%**
   overall MAPE; holt_damped 23.21%, holt 23.99%, SARIMA (best-by-AIC
   grid entry per origin) 25.39%, trend 26.42%, seasonal-naive 50.50%.
-  **Selected on the backtest: plain naive** — the holdout is the
-  cross-check, never the selection.
+  **Selected on the backtest: plain naive.** Honest note I added on
+  18 Dec: the backtest origins' forecast windows overlap the 8-week
+  holdout window, so the holdout is a last-window cross-check, not a
+  fully independent test set. I did not re-pick the model on it.
 - **Holdout (same 8 weeks as Phase A):** Holt **18.19%** and SARIMA
   **16.95%** both beat the 20.56% bar; plain naive 20.56%,
   holt_damped 20.52%, trend 27.11%, seasonal-naive 45.83%.
@@ -63,7 +78,7 @@ Matplotlib
   prediction intervals that widen with horizon (half-width =
   1.645 × residual sigma × √horizon; same method for all models):
   plain naive (reported) **BRL 3,180,782.67**
-  (90% interval BRL 935,732.49 – 5,427,745.25); Holt **BRL 3,570,464.10**;
+  (90% interval BRL 1,223,551.14 – 5,138,014.20); Holt **BRL 3,570,464.10**;
   SARIMA **BRL 3,175,594.03**. Interval width grows from
   **BRL 136,782.40** (week 1) to **BRL 491,263.58** (week 13) — the last
   three weeks are the most uncertain.
@@ -133,7 +148,55 @@ Matplotlib
   against — any forecast past Aug 2018 is genuinely unseen territory.
 - 2016 is a 329-order pilot fragment (stub only, never modelled).
 - Only Jan–Jul have two yearly observations, so the seasonal pattern is
-  indicative, not proven.
+  indicative, not proven. My seasonal index is per-day (so February
+  is not marked down for being short), but trend still confounds it.
+- Rebuilding the series from scratch needs my Flagship 1 database,
+  which is not part of this repo; the committed CSVs are the source
+  of truth here, and `src/forecast.py` falls back to the committed
+  split CSVs when that database is absent.
+- On a fresh pip install (PyPI-wheel scipy/numpy builds) the Holt
+  optimiser lands slightly differently than on the system builds my
+  published numbers came from: Holt backtest MAPE 24.01% instead of
+  23.99%, Holt 13-week total about BRL 205 lower. Ranking and model
+  selection do not change; I state the drift instead of hiding it.
+
+## My 18 Dec 2026 review — bugs I found and fixed
+
+I re-tested this project end to end with variant inputs and
+independent recomputation. What I found and fixed:
+
+1. **The total interval was wrong.** I had summed the 13 weekly 90%
+   bounds and called that the 90% interval for the total
+   (BRL 935,732.49 – 5,427,745.25). That assumes every week lands at
+   its bound together. I replaced it with the cumulative-shock form
+   (half-width = 1.645 × sigma × √819): **BRL 1,223,551.14 –
+   5,138,014.20** for plain naive, same correction for Holt, SARIMA
+   and every category/state split. Point forecasts did not change.
+2. **Seasonal index marked short months down.** It divided monthly
+   totals, so 28-day February looked weaker than 31-day January for
+   length alone. It is now per-day: November index **1.532**
+   (was 1.514), February 0.885 (was 0.816). My deeper-insights
+   November index also wrongly included the partial Aug 2018 month
+   in the mean (1.508); it now matches the diagnostics.
+3. **A builder silently dropped a caveat.** The SARIMA burn caveat in
+   `stocking_memo.json` / `backtest.json` had been hand-added to the
+   JSON; re-running the builders deleted it and broke the app. Both
+   builders now emit it themselves.
+4. **Variant inputs could ship nonsense.** Negative point forecasts
+   are now clipped at zero, MAPE refuses a zero actual instead of
+   returning inf/nan, seasonal-naive refuses a too-short series
+   instead of silently becoming plain naive, and a zero run-rate
+   split gets ratio `null` + WATCH instead of `Infinity` (which is
+   not valid JSON).
+5. **Stub files claimed to be complete.** Every 2016/tail fragment
+   row is now flagged `complete=FALSE`; the blank category column is
+   named `uncategorised`; split CSVs are rounded to cents; the data
+   manifest no longer ships my local absolute path.
+6. **`reportlab` was missing from `requirements.txt`** — a fresh
+   clone could not rebuild the PDFs. It is pinned now.
+7. I added `src/check_robustness.py` (**45 checks**) pinning all of
+   the above: zero/negative variants, date gaps and duplicates,
+   split sums to the cent, and the total-interval formula.
 
 ## Phase F — publish (done 18 Dec 2026)
 
@@ -158,12 +221,19 @@ python3 src/check_deeper_insights.py # 118 checks
 python3 src/check_app.py             # 133 checks
 python3 src/check_phase_f_prep.py    # 21 checks
 python3 src/check_one_pager.py       # 58 checks
+python3 src/check_robustness.py      # 45 checks (18 Dec review)
 streamlit run app/streamlit_app.py   # the live app (5 pages)
 ```
 
 Full sweep re-run 13 Dec 2026: **1,234 checks, 0 failures** across the
 first seven check scripts above. Second-pass review 16 Dec 2026: all
 nine check scripts re-run — **1,313 checks, 0 failures**, no drift.
+After my 18 Dec 2026 review and fixes: **1,358 checks, 0 failures**
+across ten check scripts. Note: `src/build_weekly_series.py`,
+`src/checks.py`, `src/check_forecast.py` and `src/check_validation.py`
+also read my Flagship 1 database / raw Olist CSVs from the sibling
+Flagship 1 repo, which is not shipped here; the committed CSVs and
+JSON outputs in this repo are the published record.
 
 ## Data
 
@@ -177,8 +247,9 @@ the scripts (see `.gitignore`).
 f3-sales-forecasting/
 ├── PLAN.md              ← scope, phases, verified Phase A findings
 ├── README.md            ← this file
+├── DOCUMENTATION.md     ← my method, limits and review record
 ├── data/                ← series CSVs, stubs, schema.sql, manifest, README
-├── src/                 ← builders + 9 check scripts (1,313 checks)
+├── src/                 ← builders + 10 check scripts (1,358 checks)
 ├── analysis/            ← diagnostics, backtest, forecast, stocking memo,
 │                          validation, deeper insights
 ├── app/                 ← Streamlit app + data layer + 5 screenshots
