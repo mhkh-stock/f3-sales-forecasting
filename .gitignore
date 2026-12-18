@@ -1,0 +1,8 @@
+# Local-only database files — rebuildable from scripts, never committed.
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+.venv/
+venv/

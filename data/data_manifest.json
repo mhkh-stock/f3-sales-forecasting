@@ -1,0 +1,23 @@
+{
+  "source_db": "/home/hatch/workspace/your_files/github-profile-growth/projects/flagships/f1-ecommerce-revenue-cohort-churn/powerbi/f1_powerbi.db",
+  "source_db_sha256": "63f4c1f7ab8bf1a4e22fbebc8a1c59b97acbf1ced60171990ab680ad94ebd9aa",
+  "basis": "restated: SUM(price) excluding order_status canceled/unavailable",
+  "all_status_revenue_brl": 13591643.7,
+  "restated_total_revenue_brl": 13494400.74,
+  "restated_total_orders": 98199,
+  "restated_fact_rows": 112101,
+  "series_range": "2017-01-02 to 2018-08-19",
+  "series_range_months": "2017-01 to 2018-08 (Aug 2018 partial: 1-19 Aug, flagged complete=FALSE)",
+  "series_end_reason": "last complete week; raw Olist order counts collapse from 23 Aug 2018 (extract tail truncation, proven from data/raw/olist_orders_dataset.csv daily counts)",
+  "weekly_points": 85,
+  "monthly_points": 20,
+  "stub_2016_weekly_points": 5,
+  "stub_2016_monthly_points": 3,
+  "stub_2016_revenue_brl": 44726.06,
+  "tail_stub_rows": 1324,
+  "tail_stub_revenue_brl": 137097.25,
+  "files": {
+    "weekly_series.csv": "80893e03ed57b0c3720a75c58ffa2be9caa02cbd3716ea7cbb8385524b67fe22",
+    "monthly_series.csv": "09c8fa4d8cdfe7c1e52181e11707f3d46ad95ffb61bcd7736aa078c0a21ab480"
+  }
+}

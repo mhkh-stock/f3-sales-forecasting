@@ -1,0 +1,4 @@
+period_start,period_label,revenue_brl,orders,items,avg_order_value_brl,freight_brl,complete
+2016-09-01,2016-09,207.86,2,5,103.93,71.83,TRUE
+2016-10-01,2016-10,44507.30,290,342,153.47,6847.22,TRUE
+2016-12-01,2016-12,10.90,1,1,10.90,8.72,TRUE

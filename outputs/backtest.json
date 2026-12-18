@@ -1,0 +1,292 @@
+{
+  "origins": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76
+  ],
+  "n_origins": 17,
+  "max_horizon": 8,
+  "models": {
+    "plain_naive": {
+      "mape_by_horizon_pct": {
+        "1": 14.02,
+        "2": 19.68,
+        "3": 21.72,
+        "4": 22.08,
+        "5": 21.52,
+        "6": 21.74,
+        "7": 25.63,
+        "8": 28.98
+      },
+      "overall_mape_pct": 21.92,
+      "n_forecasts": 136,
+      "notes": []
+    },
+    "seasonal_naive": {
+      "mape_by_horizon_pct": {
+        "1": 54.85,
+        "2": 52.8,
+        "3": 51.08,
+        "4": 50.01,
+        "5": 49.74,
+        "6": 49.59,
+        "7": 48.36,
+        "8": 47.54
+      },
+      "overall_mape_pct": 50.5,
+      "n_forecasts": 136,
+      "notes": []
+    },
+    "trend": {
+      "mape_by_horizon_pct": {
+        "1": 17.76,
+        "2": 22.35,
+        "3": 26.51,
+        "4": 28.17,
+        "5": 28.54,
+        "6": 28.96,
+        "7": 29.18,
+        "8": 29.88
+      },
+      "overall_mape_pct": 26.42,
+      "n_forecasts": 136,
+      "notes": []
+    },
+    "holt": {
+      "mape_by_horizon_pct": {
+        "1": 14.83,
+        "2": 19.75,
+        "3": 21.76,
+        "4": 23.36,
+        "5": 24.21,
+        "6": 26.63,
+        "7": 30.15,
+        "8": 31.27
+      },
+      "overall_mape_pct": 23.99,
+      "n_forecasts": 136,
+      "notes": []
+    },
+    "holt_damped": {
+      "mape_by_horizon_pct": {
+        "1": 15.16,
+        "2": 20.28,
+        "3": 23.28,
+        "4": 24.22,
+        "5": 24.51,
+        "6": 25.62,
+        "7": 26.73,
+        "8": 25.92
+      },
+      "overall_mape_pct": 23.21,
+      "n_forecasts": 136,
+      "notes": []
+    },
+    "ets_seasonal": {
+      "mape_by_horizon_pct": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null,
+        "6": null,
+        "7": null,
+        "8": null
+      },
+      "overall_mape_pct": null,
+      "n_forecasts": 0,
+      "notes": [
+        "origin 60: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 61: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 62: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 63: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 64: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 65: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 66: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 67: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 68: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 69: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 70: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 71: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 72: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 73: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 74: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 75: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)",
+        "origin 76: FAILED (Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data.)"
+      ]
+    }
+  },
+  "sarima": {
+    "grid": [
+      "(1, 1, 1)x(0, 1, 1, 52)",
+      "(1, 1, 0)x(0, 1, 1, 52)",
+      "(0, 1, 1)x(0, 1, 1, 52)",
+      "(1, 1, 1)x(1, 1, 0, 52)",
+      "(2, 1, 0)x(0, 1, 1, 52)",
+      "(0, 1, 1)x(1, 1, 0, 52)"
+    ],
+    "grid_failures_by_entry": {},
+    "mape_by_horizon_pct": {
+      "1": 17.61,
+      "2": 23.76,
+      "3": 26.6,
+      "4": 26.22,
+      "5": 25.85,
+      "6": 23.84,
+      "7": 27.66,
+      "8": 31.54
+    },
+    "overall_mape_pct": 25.39,
+    "n_forecasts": 136,
+    "note": "Best-by-AIC grid entry re-chosen at each origin; the grid entry is not fixed across origins."
+  },
+  "ets_seasonal_failures": 17,
+  "holdout": {
+    "train_weeks": 77,
+    "holdout_weeks": 8,
+    "actual_brl": [
+      185508.59,
+      155387.68,
+      156090.8,
+      219433.63,
+      239833.13,
+      274389.78,
+      275772.04,
+      244675.59
+    ],
+    "phase_a_bar_mape_pct": 20.56,
+    "models": {
+      "plain_naive": {
+        "mape_pct": 20.56,
+        "forecast_brl": [
+          191924.88,
+          191924.88,
+          191924.88,
+          191924.88,
+          191924.88,
+          191924.88,
+          191924.88,
+          191924.88
+        ],
+        "note": ""
+      },
+      "seasonal_naive": {
+        "mape_pct": 45.83,
+        "forecast_brl": [
+          93269.81,
+          106455.44,
+          113511.28,
+          120686.97,
+          110876.33,
+          120317.08,
+          127068.88,
+          123999.82
+        ],
+        "note": ""
+      },
+      "trend": {
+        "mape_pct": 27.11,
+        "forecast_brl": [
+          255130.85,
+          257822.69,
+          260514.53,
+          263206.37,
+          265898.21,
+          268590.04,
+          271281.88,
+          273973.72
+        ],
+        "note": ""
+      },
+      "holt": {
+        "mape_pct": 18.19,
+        "forecast_brl": [
+          218969.89,
+          221556.97,
+          224144.05,
+          226731.12,
+          229318.2,
+          231905.28,
+          234492.36,
+          237079.43
+        ],
+        "note": ""
+      },
+      "holt_damped": {
+        "mape_pct": 20.52,
+        "forecast_brl": [
+          234578.37,
+          235837.31,
+          237072.94,
+          238285.71,
+          239476.02,
+          240644.31,
+          241790.97,
+          242916.41
+        ],
+        "note": ""
+      },
+      "ets_seasonal": {
+        "error": "Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles in the data."
+      },
+      "sarima": {
+        "order": "(1, 1, 0)",
+        "seasonal_order": "(0, 1, 1, 52)",
+        "aic": 6.0,
+        "mape_pct": 16.95,
+        "forecast_brl": [
+          197790.62,
+          210975.8,
+          218031.64,
+          225207.33,
+          215396.69,
+          224837.44,
+          231589.24,
+          228520.18
+        ]
+      }
+    }
+  },
+  "backtest_ranking": [
+    {
+      "model": "plain_naive",
+      "overall_mape_pct": 21.92
+    },
+    {
+      "model": "holt_damped",
+      "overall_mape_pct": 23.21
+    },
+    {
+      "model": "holt",
+      "overall_mape_pct": 23.99
+    },
+    {
+      "model": "sarima",
+      "overall_mape_pct": 25.39
+    },
+    {
+      "model": "trend",
+      "overall_mape_pct": 26.42
+    },
+    {
+      "model": "seasonal_naive",
+      "overall_mape_pct": 50.5
+    }
+  ],
+  "selected_model": "plain_naive",
+  "sarima_phase_b_caveat": "Phase B SARIMA AIC picks used statsmodels' default loglikelihood_burn - a parameter-count tie-break, not a real AIC comparison, because the default burn (106 states) exceeds the 85 observations and zeroes the likelihood. The Phase C refit with loglikelihood_burn=0 gives AIC 2040.37 / log-likelihood -1016.19 for the picked (1, 1, 1)x(0, 1, 1, 52) entry; see analysis/forecast.md. The backtest MAPEs are real forecasts measured against real actuals, so they stand."
+}

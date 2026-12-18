@@ -1,0 +1,23 @@
+# F3 — Sales Forecasting & Demand Planning
+# Pinned to the versions verified in the build venv (Python 3.12).
+# matplotlib 3.8.4 is the floor: 3.6.3 has no Python 3.12 wheel, so a
+# fresh clone could not install requirements at all (review-week lesson,
+# fixed 7 Dec 2026 during Phase C block 1; numbers re-verified identical).
+pandas==2.1.4
+numpy==1.26.4
+matplotlib==3.8.4
+statsmodels==0.15.0
+
+# Phase E Streamlit app (app/streamlit_app.py). Floor, not a pin:
+# not installed in the shared build venv at build time (11 Dec 2026),
+# so no exact version was verified live yet — see app/README.md.
+streamlit>=1.30,<2
+
+# Pinned 12 Dec 2026 after the first live Streamlit run (Phase E):
+# fresh install pulled pyarrow 26.0.1 via streamlit 1.68, which requires
+# NumPy 2 and broke 4 of 5 app pages with numpy==1.26.4; pyarrow 18.1.0
+# is the verified-working version. scipy was unpinned: fresh install
+# pulled 1.17.1 and Holt recomputes drifted (465/485 validation);
+# 1.11.4 matches the build venv where validation is 485/485.
+pyarrow==18.1.0
+scipy==1.11.4

@@ -1,0 +1,4 @@
+period_start,period_label,revenue_brl,orders,items,avg_order_value_brl,freight_brl,complete
+2018-08-20,2018-W34,126386.39,1058,1191,119.46,20427.25,TRUE
+2018-08-27,2018-W35,10565.86,116,132,91.08,1429.67,TRUE
+2018-09-03,2018-W36,145.00,1,1,145.00,21.46,TRUE

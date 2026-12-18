@@ -1,0 +1,217 @@
+{
+  "generated_by": "src/deeper_insights.py (Phase D block 2)",
+  "error_growth": {
+    "plain_naive_mape_by_horizon_pct": {
+      "1": 14.02,
+      "2": 19.68,
+      "3": 21.72,
+      "4": 22.08,
+      "5": 21.52,
+      "6": 21.74,
+      "7": 25.63,
+      "8": 28.98
+    },
+    "recomputed_matches_stored_backtest": true,
+    "mape_h1_pct": 14.02,
+    "mape_h8_pct": 28.98,
+    "growth_h8_over_h1": 2.07,
+    "growth_pp_h1_to_h8": 14.96,
+    "linear_fit_slope_pp_per_week": 1.59,
+    "linear_fit_intercept_pct": 14.74,
+    "extrapolated_mape_h13_pct": 35.48,
+    "honest_band_half_width_brl": 1128469.75,
+    "honest_band_low_brl": 2052312.92,
+    "honest_band_high_brl": 4309252.42,
+    "holt_mape_h1_pct": 14.83,
+    "holt_mape_h8_pct": 31.27,
+    "holt_growth_h8_over_h1": 2.11,
+    "sarima_mape_h1_pct": 17.61,
+    "sarima_mape_h8_pct": 31.54,
+    "sarima_growth_h8_over_h1": 1.79
+  },
+  "holdout_vs_backtest": {
+    "per_origin_mape_pct": {
+      "plain_naive": {
+        "60": 14.71,
+        "61": 4.04,
+        "62": 8.97,
+        "63": 7.28,
+        "64": 20.79,
+        "65": 18.3,
+        "66": 19.3,
+        "67": 20.03,
+        "68": 23.12,
+        "69": 29.12,
+        "70": 59.01,
+        "71": 48.25,
+        "72": 28.33,
+        "73": 13.64,
+        "74": 16.65,
+        "75": 20.57,
+        "76": 20.56
+      },
+      "holt": {
+        "60": 14.08,
+        "61": 9.24,
+        "62": 5.62,
+        "63": 5.72,
+        "64": 15.84,
+        "65": 19.24,
+        "66": 22.0,
+        "67": 24.27,
+        "68": 28.83,
+        "69": 35.19,
+        "70": 58.08,
+        "71": 57.45,
+        "72": 41.92,
+        "73": 13.09,
+        "74": 16.02,
+        "75": 23.11,
+        "76": 18.19
+      }
+    },
+    "naive_wins_origins": 9,
+    "holt_wins_origins": 8,
+    "n_origins": 17,
+    "median_per_origin_mape_pct": {
+      "plain_naive": 20.03,
+      "holt": 19.24
+    },
+    "mean_per_origin_mape_pct": {
+      "plain_naive": 21.92,
+      "holt": 23.99
+    },
+    "worst_origin": 70,
+    "worst_origin_naive_mape_pct": 59.01,
+    "worst_origin_holt_mape_pct": 58.08,
+    "rising_windows_of_17": 8,
+    "falling_windows_of_17": 9,
+    "wins_on_rising_windows": {
+      "plain_naive": 2,
+      "holt": 6
+    },
+    "wins_on_falling_windows": {
+      "plain_naive": 7,
+      "holt": 2
+    },
+    "holdout_is_origin_76": true,
+    "holdout_first4_mean_brl": 179105.17,
+    "holdout_last4_mean_brl": 258667.64,
+    "holdout_rise_pct": 44.4,
+    "holdout_mape_recomputed_pct": {
+      "plain_naive": 20.56,
+      "holt": 18.19,
+      "holt_damped": 20.52,
+      "sarima": 16.95,
+      "trend": 27.11,
+      "seasonal_naive": 45.83
+    },
+    "holdout_mape_matches_stored": true,
+    "backtest_overall_mape_pct": {
+      "plain_naive": 21.92,
+      "holt": 23.99,
+      "sarima": 25.39
+    }
+  },
+  "concentration": {
+    "reported_total_13wk_brl": 3180782.67,
+    "stock_up_categories": {
+      "count": 7,
+      "total_13wk_brl": 1648218.0,
+      "share_of_total_pct": 51.8,
+      "incremental_vs_recent_pace_13wk_brl": 361999.56,
+      "names": [
+        "beleza_saude",
+        "utilidades_domesticas",
+        "esporte_lazer",
+        "cama_mesa_banho",
+        "automotivo",
+        "moveis_decoracao",
+        "brinquedos"
+      ]
+    },
+    "biggest_stock_up_category": {
+      "name": "beleza_saude",
+      "total_13wk_brl": 410167.42,
+      "incremental_13wk_brl": 53268.41
+    },
+    "biggest_incremental_category": {
+      "name": "automotivo",
+      "incremental_13wk_brl": 85123.22,
+      "total_13wk_brl": 237312.79
+    },
+    "top3_named_categories_total_13wk_brl": 938629.51,
+    "top3_named_categories_share_pct": 29.5,
+    "top3_named_categories": [
+      "beleza_saude",
+      "utilidades_domesticas",
+      "relogios_presentes"
+    ],
+    "other_categories_total_13wk_brl": 1016805.92,
+    "other_categories_share_pct": 32.0,
+    "hold_category": {
+      "name": "ferramentas_jardim",
+      "total_13wk_brl": 53080.43,
+      "share_of_total_pct": 1.7
+    },
+    "stock_up_regions": {
+      "count": 3,
+      "total_13wk_brl": 2091607.18,
+      "share_of_total_pct": 65.8,
+      "incremental_vs_recent_pace_13wk_brl": 522492.88,
+      "names": [
+        "SP",
+        "RJ",
+        "SC"
+      ]
+    },
+    "sp_total_13wk_brl": 1493488.75,
+    "sp_share_pct": 47.0,
+    "sp_incremental_13wk_brl": 353492.62,
+    "hold_region": {
+      "name": "BA",
+      "total_13wk_brl": 89601.2,
+      "share_of_total_pct": 2.8
+    }
+  },
+  "interval_width": {
+    "week1_width_brl": 136782.4,
+    "week13_width_brl": 491263.58,
+    "width_growth_week13_over_week1": 3.59,
+    "week1_width_as_pct_of_point": 55.9,
+    "week13_width_as_pct_of_point": 200.8,
+    "week13_lower_brl": 0.0,
+    "week13_upper_brl": 491263.58,
+    "point_brl": 244675.59,
+    "total_13wk_brl": 3180782.67,
+    "total_interval_width_brl": 4492012.76,
+    "total_interval_width_as_pct_of_total": 141.2,
+    "total_lower_90_brl": 935732.49,
+    "total_upper_90_brl": 5427745.25,
+    "first_week_lower_under_10pct_of_point": 11,
+    "holt_width_growth": 3.61,
+    "sarima_width_growth": 3.61
+  },
+  "what_would_change": {
+    "last_week_brl": 244675.59,
+    "total_is_13x_last_week": true,
+    "total_at_8wk_run_rate_brl": 2845523.2,
+    "delta_vs_reported_at_8wk_rate_brl": -335259.47,
+    "delta_vs_reported_at_8wk_rate_pct": -10.54,
+    "total_at_4wk_run_rate_brl": 3362679.32,
+    "delta_vs_reported_at_4wk_rate_brl": 181896.65,
+    "delta_vs_reported_at_4wk_rate_pct": 5.72,
+    "nov_2017_monthly_brl": 1003862.14,
+    "nov_2017_weekly_mean_brl": 251323.25,
+    "nov_2017_weeks_in_series": 4,
+    "novembers_in_data": 1,
+    "nov_2017_seasonal_index": 1.508,
+    "mean_monthly_brl": 665628.87,
+    "nov_whatif_delta_13wk_total_brl": 13295.32,
+    "nov_whatif_delta_pct": 0.42,
+    "seasonal_cycles_in_series": 1.63,
+    "weeks_in_series": 85,
+    "weeks_with_one_more_year": 137,
+    "seasonal_cycles_with_one_more_year": 2.63
+  }
+}

@@ -1,0 +1,42 @@
+# Flagship 3 — Publish checklist (Phase F, due Fri 18 Dec 2026)
+
+Repo name (library convention): `f3-sales-forecasting`
+Owner: `mhkh-stock` · Visibility: public · LICENSE: proprietary
+"All Rights Reserved" (canonical 270-byte text) at repo root.
+
+## Before publish
+- [x] Phases A–E built + verified (1,234 checks, 0 failures, 13 Dec)
+- [x] Executive summary draft (`analysis/executive_summary.md`, 14 Dec)
+- [x] Architecture diagram (`docs/architecture.md` + PNG, 14 Dec)
+- [x] One-pager PDF (Phase F, 15 Dec — `analysis/one_pager.md` +
+  `outputs/one_pager.pdf`, 1 page, `src/check_one_pager.py`)
+- [x] README flipped DRAFT → LIVE with date + repo link (publish day,
+  18 Dec 2026)
+- [x] Second-pass review 16 Dec 2026: full sweep 1,313 checks, 0 failures (9 scripts); LICENSE added at repo root (canonical 270 bytes); README counts/how-to-run brought current
+- [x] Final review 17 Dec 2026: full sweep re-run — 1,313 checks,
+  0 failures (9 scripts), no drift; README banner brought current;
+  publish set listed (54 text + 15 binary files, manifests
+  `../f3-paths.txt` / `../f3-binaries.txt`)
+- [x] Full check sweep re-run on publish day, 0 failures (18 Dec 2026:
+  1,313 checks, 9 scripts, github-build venv, scipy 1.11.4)
+- [x] Confirm no `.db` in the publish set (rebuildable, `.gitignore`)
+- [x] Confirm no stub/partial data claimed as modelled (2016 + tail
+  stubs labelled, never modelled — README + checklist limits)
+
+## Publish (proven flow — publish day 18 Dec 2026, parent executes)
+1. Browser task creates empty public repo `f3-sales-forecasting`.
+2. GitHub App pushes all text files (paths manifest, NUL-delimited).
+3. Browser task uploads binaries (charts PNG, stocking memo PDF,
+   one-pager PDF, app screenshots, architecture PNG) into matching
+   folders.
+4. LICENSE pushed/verified live, blob SHA `c21c637a`.
+5. Verify live: key files + every binary by byte size / blob SHA.
+6. Profile README library table: Flagship 3 row → ✅ Live + link.
+7. Second-pass review: records (TRACKER/SCHEDULE) match live state.
+
+## Honest claims allowed at publish
+- Real Olist data via Flagship 1, restated basis; no synthetic data.
+- Plain naive selected on backtest (21.92%); Holt/SARIMA holdout wins
+  reported as cross-check only.
+- Streamlit app run live locally; NO hosted deployment claimed.
+- Forecast interval width is a headline finding, not hidden.

@@ -1,0 +1,2786 @@
+{
+  "series": {
+    "weekly_points": 85,
+    "series_start": "2017-01-02",
+    "series_end_week_start": "2018-08-13",
+    "series_end_week_end": "2018-08-19",
+    "last_observed_weekly_revenue_brl": 244675.59,
+    "series_total_revenue_brl": 13312577.43,
+    "restated_basis_total_brl": 13494400.74
+  },
+  "forecast_weeks": [
+    "2018-08-20",
+    "2018-08-27",
+    "2018-09-03",
+    "2018-09-10",
+    "2018-09-17",
+    "2018-09-24",
+    "2018-10-01",
+    "2018-10-08",
+    "2018-10-15",
+    "2018-10-22",
+    "2018-10-29",
+    "2018-11-05",
+    "2018-11-12"
+  ],
+  "horizon_weeks": 13,
+  "selected_model": "plain_naive",
+  "interval_level": 0.9,
+  "stub_tail_not_modelled": "20 Aug - 3 Sep 2018 (BRL 137,097.25) lives in the stub files only",
+  "models": {
+    "plain_naive": {
+      "model": "plain_naive",
+      "weeks": [
+        {
+          "week_start": "2018-08-20",
+          "horizon": 1,
+          "point_brl": 244675.59,
+          "lower_90_brl": 176284.39,
+          "upper_90_brl": 313066.79,
+          "interval_width_brl": 136782.4
+        },
+        {
+          "week_start": "2018-08-27",
+          "horizon": 2,
+          "point_brl": 244675.59,
+          "lower_90_brl": 147955.82,
+          "upper_90_brl": 341395.36,
+          "interval_width_brl": 193439.54
+        },
+        {
+          "week_start": "2018-09-03",
+          "horizon": 3,
+          "point_brl": 244675.59,
+          "lower_90_brl": 126218.55,
+          "upper_90_brl": 363132.63,
+          "interval_width_brl": 236914.08
+        },
+        {
+          "week_start": "2018-09-10",
+          "horizon": 4,
+          "point_brl": 244675.59,
+          "lower_90_brl": 107893.19,
+          "upper_90_brl": 381457.99,
+          "interval_width_brl": 273564.8
+        },
+        {
+          "week_start": "2018-09-17",
+          "horizon": 5,
+          "point_brl": 244675.59,
+          "lower_90_brl": 91748.21,
+          "upper_90_brl": 397602.97,
+          "interval_width_brl": 305854.76
+        },
+        {
+          "week_start": "2018-09-24",
+          "horizon": 6,
+          "point_brl": 244675.59,
+          "lower_90_brl": 77152.04,
+          "upper_90_brl": 412199.14,
+          "interval_width_brl": 335047.1
+        },
+        {
+          "week_start": "2018-10-01",
+          "horizon": 7,
+          "point_brl": 244675.59,
+          "lower_90_brl": 63729.48,
+          "upper_90_brl": 425621.7,
+          "interval_width_brl": 361892.22
+        },
+        {
+          "week_start": "2018-10-08",
+          "horizon": 8,
+          "point_brl": 244675.59,
+          "lower_90_brl": 51236.06,
+          "upper_90_brl": 438115.12,
+          "interval_width_brl": 386879.06
+        },
+        {
+          "week_start": "2018-10-15",
+          "horizon": 9,
+          "point_brl": 244675.59,
+          "lower_90_brl": 39501.98,
+          "upper_90_brl": 449849.2,
+          "interval_width_brl": 410347.22
+        },
+        {
+          "week_start": "2018-10-22",
+          "horizon": 10,
+          "point_brl": 244675.59,
+          "lower_90_brl": 28403.62,
+          "upper_90_brl": 460947.56,
+          "interval_width_brl": 432543.94
+        },
+        {
+          "week_start": "2018-10-29",
+          "horizon": 11,
+          "point_brl": 244675.59,
+          "lower_90_brl": 17847.63,
+          "upper_90_brl": 471503.55,
+          "interval_width_brl": 453655.92
+        },
+        {
+          "week_start": "2018-11-05",
+          "horizon": 12,
+          "point_brl": 244675.59,
+          "lower_90_brl": 7761.52,
+          "upper_90_brl": 481589.66,
+          "interval_width_brl": 473828.14
+        },
+        {
+          "week_start": "2018-11-12",
+          "horizon": 13,
+          "point_brl": 244675.59,
+          "lower_90_brl": 0.0,
+          "upper_90_brl": 491263.58,
+          "interval_width_brl": 491263.58
+        }
+      ],
+      "total_13wk_brl": 3180782.67,
+      "total_lower_90_brl": 935732.49,
+      "total_upper_90_brl": 5427745.25,
+      "interval_method": "90% residual-based: half-width = 1.645 * sigma * sqrt(horizon), sigma = std of the model's in-sample one-step-ahead residuals (plain naive: std of first differences); lower bounds clipped at 0",
+      "residual_sigma_brl": 41578.9,
+      "lower_bounds_clipped_to_zero": 1,
+      "selection": "SELECTED on the 17-origin rolling backtest (overall MAPE 21.92%); reported forecast"
+    },
+    "holt": {
+      "model": "holt",
+      "weeks": [
+        {
+          "week_start": "2018-08-20",
+          "horizon": 1,
+          "point_brl": 257328.7,
+          "lower_90_brl": 190968.8,
+          "upper_90_brl": 323688.6,
+          "interval_width_brl": 132719.8
+        },
+        {
+          "week_start": "2018-08-27",
+          "horizon": 2,
+          "point_brl": 260215.76,
+          "lower_90_brl": 166368.69,
+          "upper_90_brl": 354062.84,
+          "interval_width_brl": 187694.15
+        },
+        {
+          "week_start": "2018-09-03",
+          "horizon": 3,
+          "point_brl": 263102.83,
+          "lower_90_brl": 148164.1,
+          "upper_90_brl": 378041.55,
+          "interval_width_brl": 229877.45
+        },
+        {
+          "week_start": "2018-09-10",
+          "horizon": 4,
+          "point_brl": 265989.89,
+          "lower_90_brl": 133270.09,
+          "upper_90_brl": 398709.7,
+          "interval_width_brl": 265439.61
+        },
+        {
+          "week_start": "2018-09-17",
+          "horizon": 5,
+          "point_brl": 268876.96,
+          "lower_90_brl": 120491.7,
+          "upper_90_brl": 417262.21,
+          "interval_width_brl": 296770.51
+        },
+        {
+          "week_start": "2018-09-24",
+          "horizon": 6,
+          "point_brl": 271764.02,
+          "lower_90_brl": 109216.12,
+          "upper_90_brl": 434311.92,
+          "interval_width_brl": 325095.8
+        },
+        {
+          "week_start": "2018-10-01",
+          "horizon": 7,
+          "point_brl": 274651.08,
+          "lower_90_brl": 99079.29,
+          "upper_90_brl": 450222.88,
+          "interval_width_brl": 351143.59
+        },
+        {
+          "week_start": "2018-10-08",
+          "horizon": 8,
+          "point_brl": 277538.15,
+          "lower_90_brl": 89844.0,
+          "upper_90_brl": 465232.3,
+          "interval_width_brl": 375388.3
+        },
+        {
+          "week_start": "2018-10-15",
+          "horizon": 9,
+          "point_brl": 280425.21,
+          "lower_90_brl": 81345.51,
+          "upper_90_brl": 479504.92,
+          "interval_width_brl": 398159.41
+        },
+        {
+          "week_start": "2018-10-22",
+          "horizon": 10,
+          "point_brl": 283312.28,
+          "lower_90_brl": 73463.84,
+          "upper_90_brl": 493160.72,
+          "interval_width_brl": 419696.88
+        },
+        {
+          "week_start": "2018-10-29",
+          "horizon": 11,
+          "point_brl": 286199.34,
+          "lower_90_brl": 66108.44,
+          "upper_90_brl": 506290.24,
+          "interval_width_brl": 440181.8
+        },
+        {
+          "week_start": "2018-11-05",
+          "horizon": 12,
+          "point_brl": 289086.41,
+          "lower_90_brl": 59208.96,
+          "upper_90_brl": 518963.85,
+          "interval_width_brl": 459754.89
+        },
+        {
+          "week_start": "2018-11-12",
+          "horizon": 13,
+          "point_brl": 291973.47,
+          "lower_90_brl": 52709.44,
+          "upper_90_brl": 531237.5,
+          "interval_width_brl": 478528.06
+        }
+      ],
+      "total_13wk_brl": 3570464.1,
+      "total_lower_90_brl": 1390238.98,
+      "total_upper_90_brl": 5750689.23,
+      "interval_method": "90% residual-based: half-width = 1.645 * sigma * sqrt(horizon), sigma = std of the model's in-sample one-step-ahead residuals (plain naive: std of first differences); lower bounds clipped at 0",
+      "residual_sigma_brl": 40343.96,
+      "lower_bounds_clipped_to_zero": 0,
+      "selection": "comparison \u2014 holdout MAPE 18.19% (beats the 20.56% bar)"
+    },
+    "sarima": {
+      "model": "sarima",
+      "weeks": [
+        {
+          "week_start": "2018-08-20",
+          "horizon": 1,
+          "point_brl": 233212.77,
+          "lower_90_brl": 171374.07,
+          "upper_90_brl": 295051.48,
+          "interval_width_brl": 123677.41
+        },
+        {
+          "week_start": "2018-08-27",
+          "horizon": 2,
+          "point_brl": 257566.95,
+          "lower_90_brl": 170113.82,
+          "upper_90_brl": 345020.09,
+          "interval_width_brl": 174906.27
+        },
+        {
+          "week_start": "2018-09-03",
+          "horizon": 3,
+          "point_brl": 238653.8,
+          "lower_90_brl": 131546.02,
+          "upper_90_brl": 345761.58,
+          "interval_width_brl": 214215.56
+        },
+        {
+          "week_start": "2018-09-10",
+          "horizon": 4,
+          "point_brl": 247704.4,
+          "lower_90_brl": 124026.99,
+          "upper_90_brl": 371381.81,
+          "interval_width_brl": 247354.82
+        },
+        {
+          "week_start": "2018-09-17",
+          "horizon": 5,
+          "point_brl": 236532.73,
+          "lower_90_brl": 98257.18,
+          "upper_90_brl": 374808.28,
+          "interval_width_brl": 276551.1
+        },
+        {
+          "week_start": "2018-09-24",
+          "horizon": 6,
+          "point_brl": 242503.78,
+          "lower_90_brl": 91030.5,
+          "upper_90_brl": 393977.05,
+          "interval_width_brl": 302946.55
+        },
+        {
+          "week_start": "2018-10-01",
+          "horizon": 7,
+          "point_brl": 241623.05,
+          "lower_90_brl": 78013.21,
+          "upper_90_brl": 405232.88,
+          "interval_width_brl": 327219.67
+        },
+        {
+          "week_start": "2018-10-08",
+          "horizon": 8,
+          "point_brl": 245535.92,
+          "lower_90_brl": 70629.65,
+          "upper_90_brl": 420442.19,
+          "interval_width_brl": 349812.54
+        },
+        {
+          "week_start": "2018-10-15",
+          "horizon": 9,
+          "point_brl": 249157.91,
+          "lower_90_brl": 63641.8,
+          "upper_90_brl": 434674.03,
+          "interval_width_brl": 371032.23
+        },
+        {
+          "week_start": "2018-10-22",
+          "horizon": 10,
+          "point_brl": 239890.35,
+          "lower_90_brl": 44339.2,
+          "upper_90_brl": 435441.51,
+          "interval_width_brl": 391102.31
+        },
+        {
+          "week_start": "2018-10-29",
+          "horizon": 11,
+          "point_brl": 242012.37,
+          "lower_90_brl": 36916.59,
+          "upper_90_brl": 447108.16,
+          "interval_width_brl": 410191.57
+        },
+        {
+          "week_start": "2018-11-05",
+          "horizon": 12,
+          "point_brl": 247592.33,
+          "lower_90_brl": 33376.77,
+          "upper_90_brl": 461807.89,
+          "interval_width_brl": 428431.12
+        },
+        {
+          "week_start": "2018-11-12",
+          "horizon": 13,
+          "point_brl": 253607.67,
+          "lower_90_brl": 30645.04,
+          "upper_90_brl": 476570.29,
+          "interval_width_brl": 445925.25
+        }
+      ],
+      "total_13wk_brl": 3175594.03,
+      "total_lower_90_brl": 1143910.84,
+      "total_upper_90_brl": 5207277.24,
+      "interval_method": "90% residual-based: half-width = 1.645 * sigma * sqrt(horizon), sigma = std of the model's in-sample one-step-ahead residuals (plain naive: std of first differences); lower bounds clipped at 0",
+      "residual_sigma_brl": 37595.26,
+      "lower_bounds_clipped_to_zero": 0,
+      "selection": "comparison \u2014 holdout MAPE 16.95% (beats the 20.56% bar). NOTE: Phase B's SARIMA was fit with the default loglikelihood_burn, which zeroes the likelihood on this series (see src/forecast.py); its MAPEs are real forecasts but its grid pick was a parameter-count tie-break. This Phase C SARIMA is refit with loglikelihood_burn=0, so its AIC comparison is real.",
+      "order": "(1, 1, 1)",
+      "seasonal_order": "(0, 1, 1, 52)",
+      "aic": 2040.37,
+      "grid_aics": {
+        "(1, 1, 1)x(0, 1, 1, 52)": 2040.37,
+        "(1, 1, 0)x(0, 1, 1, 52)": 2051.57,
+        "(0, 1, 1)x(0, 1, 1, 52)": 2049.6,
+        "(1, 1, 1)x(1, 1, 0, 52)": 2040.45,
+        "(2, 1, 0)x(0, 1, 1, 52)": 2055.92,
+        "(0, 1, 1)x(1, 1, 0, 52)": 2049.72
+      },
+      "grid_failures": []
+    }
+  },
+  "by_category": {
+    "model": "plain_naive",
+    "gates": {
+      "mean_weekly_revenue_min_brl": 5000.0,
+      "max_zero_weeks": 5
+    },
+    "splits_passing": [
+      "automotivo",
+      "beleza_saude",
+      "brinquedos",
+      "cama_mesa_banho",
+      "cool_stuff",
+      "esporte_lazer",
+      "ferramentas_jardim",
+      "informatica_acessorios",
+      "moveis_decoracao",
+      "relogios_presentes",
+      "utilidades_domesticas"
+    ],
+    "splits_excluded": [
+      {
+        "name": "",
+        "mean_weekly_brl": 2094.48,
+        "zero_weeks": 2,
+        "total_brl": 178030.89,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "agro_industria_e_comercio",
+        "mean_weekly_brl": 841.11,
+        "zero_weeks": 25,
+        "total_brl": 71494.38,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "alimentos",
+        "mean_weekly_brl": 312.73,
+        "zero_weeks": 11,
+        "total_brl": 26582.46,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "alimentos_bebidas",
+        "mean_weekly_brl": 174.75,
+        "zero_weeks": 18,
+        "total_brl": 14853.48,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "artes",
+        "mean_weekly_brl": 282.03,
+        "zero_weeks": 26,
+        "total_brl": 23972.64,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "artes_e_artesanato",
+        "mean_weekly_brl": 14.41,
+        "zero_weeks": 77,
+        "total_brl": 1224.72,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "artigos_de_festas",
+        "mean_weekly_brl": 50.71,
+        "zero_weeks": 60,
+        "total_brl": 4310.28,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "artigos_de_natal",
+        "mean_weekly_brl": 103.39,
+        "zero_weeks": 36,
+        "total_brl": 8787.83,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "audio",
+        "mean_weekly_brl": 589.55,
+        "zero_weeks": 6,
+        "total_brl": 50111.61,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "bebes",
+        "mean_weekly_brl": 4780.67,
+        "zero_weeks": 0,
+        "total_brl": 406357.15,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "bebidas",
+        "mean_weekly_brl": 262.38,
+        "zero_weeks": 26,
+        "total_brl": 22302.22,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "casa_conforto",
+        "mean_weekly_brl": 685.92,
+        "zero_weeks": 9,
+        "total_brl": 58303.04,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "casa_conforto_2",
+        "mean_weekly_brl": 8.94,
+        "zero_weeks": 66,
+        "total_brl": 760.27,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "casa_construcao",
+        "mean_weekly_brl": 960.11,
+        "zero_weeks": 16,
+        "total_brl": 81609.26,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "cds_dvds_musicais",
+        "mean_weekly_brl": 8.59,
+        "zero_weeks": 75,
+        "total_brl": 730.0,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "cine_foto",
+        "mean_weekly_brl": 78.44,
+        "zero_weeks": 50,
+        "total_brl": 6667.77,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "climatizacao",
+        "mean_weekly_brl": 617.73,
+        "zero_weeks": 12,
+        "total_brl": 52507.37,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "consoles_games",
+        "mean_weekly_brl": 1765.59,
+        "zero_weeks": 0,
+        "total_brl": 150075.25,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "construcao_ferramentas_construcao",
+        "mean_weekly_brl": 1602.57,
+        "zero_weeks": 20,
+        "total_brl": 136218.61,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "construcao_ferramentas_ferramentas",
+        "mean_weekly_brl": 185.07,
+        "zero_weeks": 49,
+        "total_brl": 15730.56,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "construcao_ferramentas_iluminacao",
+        "mean_weekly_brl": 456.0,
+        "zero_weeks": 42,
+        "total_brl": 38760.12,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "construcao_ferramentas_jardim",
+        "mean_weekly_brl": 298.82,
+        "zero_weeks": 22,
+        "total_brl": 25399.3,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "construcao_ferramentas_seguranca",
+        "mean_weekly_brl": 456.44,
+        "zero_weeks": 35,
+        "total_brl": 38797.18,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "dvds_blu_ray",
+        "mean_weekly_brl": 53.54,
+        "zero_weeks": 40,
+        "total_brl": 4550.59,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "eletrodomesticos",
+        "mean_weekly_brl": 935.94,
+        "zero_weeks": 10,
+        "total_brl": 79555.08,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "eletrodomesticos_2",
+        "mean_weekly_brl": 1299.76,
+        "zero_weeks": 14,
+        "total_brl": 110479.74,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "eletronicos",
+        "mean_weekly_brl": 1825.09,
+        "zero_weeks": 3,
+        "total_brl": 155132.57,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "eletroportateis",
+        "mean_weekly_brl": 2196.82,
+        "zero_weeks": 1,
+        "total_brl": 186729.87,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "fashion_bolsas_e_acessorios",
+        "mean_weekly_brl": 1762.01,
+        "zero_weeks": 0,
+        "total_brl": 149770.76,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "fashion_calcados",
+        "mean_weekly_brl": 271.79,
+        "zero_weeks": 10,
+        "total_brl": 23102.19,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "fashion_esporte",
+        "mean_weekly_brl": 24.94,
+        "zero_weeks": 63,
+        "total_brl": 2119.51,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "fashion_roupa_feminina",
+        "mean_weekly_brl": 31.22,
+        "zero_weeks": 56,
+        "total_brl": 2653.76,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "fashion_roupa_infanto_juvenil",
+        "mean_weekly_brl": 6.7,
+        "zero_weeks": 77,
+        "total_brl": 569.85,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "fashion_roupa_masculina",
+        "mean_weekly_brl": 126.16,
+        "zero_weeks": 27,
+        "total_brl": 10723.92,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "fashion_underwear_e_moda_praia",
+        "mean_weekly_brl": 112.25,
+        "zero_weeks": 26,
+        "total_brl": 9541.55,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "flores",
+        "mean_weekly_brl": 13.06,
+        "zero_weeks": 67,
+        "total_brl": 1110.04,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "fraldas_higiene",
+        "mean_weekly_brl": 14.87,
+        "zero_weeks": 63,
+        "total_brl": 1264.0,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "industria_comercio_e_negocios",
+        "mean_weekly_brl": 443.06,
+        "zero_weeks": 30,
+        "total_brl": 37660.11,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "instrumentos_musicais",
+        "mean_weekly_brl": 2204.93,
+        "zero_weeks": 4,
+        "total_brl": 187418.94,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "la_cuisine",
+        "mean_weekly_brl": 24.18,
+        "zero_weeks": 73,
+        "total_brl": 2054.99,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "livros_importados",
+        "mean_weekly_brl": 54.59,
+        "zero_weeks": 51,
+        "total_brl": 4639.85,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "livros_interesse_geral",
+        "mean_weekly_brl": 531.35,
+        "zero_weeks": 5,
+        "total_brl": 45164.69,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "livros_tecnicos",
+        "mean_weekly_brl": 220.17,
+        "zero_weeks": 28,
+        "total_brl": 18714.76,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "malas_acessorios",
+        "mean_weekly_brl": 1637.01,
+        "zero_weeks": 3,
+        "total_brl": 139146.15,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "market_place",
+        "mean_weekly_brl": 313.79,
+        "zero_weeks": 4,
+        "total_brl": 26672.38,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "moveis_colchao_e_estofado",
+        "mean_weekly_brl": 51.39,
+        "zero_weeks": 61,
+        "total_brl": 4368.08,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "moveis_cozinha_area_de_servico_jantar_e_jardim",
+        "mean_weekly_brl": 530.79,
+        "zero_weeks": 16,
+        "total_brl": 45117.57,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "moveis_escritorio",
+        "mean_weekly_brl": 3193.73,
+        "zero_weeks": 4,
+        "total_brl": 271467.02,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "moveis_quarto",
+        "mean_weekly_brl": 231.66,
+        "zero_weeks": 33,
+        "total_brl": 19690.78,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "moveis_sala",
+        "mean_weekly_brl": 799.08,
+        "zero_weeks": 7,
+        "total_brl": 67922.09,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "musica",
+        "mean_weekly_brl": 70.99,
+        "zero_weeks": 57,
+        "total_brl": 6034.35,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "papelaria",
+        "mean_weekly_brl": 2671.22,
+        "zero_weeks": 1,
+        "total_brl": 227054.03,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "pc_gamer",
+        "mean_weekly_brl": 15.38,
+        "zero_weeks": 78,
+        "total_brl": 1306.95,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "pcs",
+        "mean_weekly_brl": 2585.33,
+        "zero_weeks": 47,
+        "total_brl": 219753.13,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "perfumaria",
+        "mean_weekly_brl": 4539.03,
+        "zero_weeks": 2,
+        "total_brl": 385817.9,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "pet_shop",
+        "mean_weekly_brl": 2464.12,
+        "zero_weeks": 0,
+        "total_brl": 209450.23,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "portateis_casa_forno_e_cafe",
+        "mean_weekly_brl": 552.75,
+        "zero_weeks": 58,
+        "total_brl": 46983.99,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "portateis_cozinha_e_preparadores_de_alimentos",
+        "mean_weekly_brl": 40.19,
+        "zero_weeks": 80,
+        "total_brl": 3415.83,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "seguros_e_servicos",
+        "mean_weekly_brl": 3.33,
+        "zero_weeks": 83,
+        "total_brl": 283.29,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "sinalizacao_e_seguranca",
+        "mean_weekly_brl": 250.9,
+        "zero_weeks": 30,
+        "total_brl": 21326.35,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "tablets_impressao_imagem",
+        "mean_weekly_brl": 88.57,
+        "zero_weeks": 40,
+        "total_brl": 7528.41,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "telefonia",
+        "mean_weekly_brl": 3748.74,
+        "zero_weeks": 1,
+        "total_brl": 318642.72,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "telefonia_fixa",
+        "mean_weekly_brl": 671.99,
+        "zero_weeks": 8,
+        "total_brl": 57119.33,
+        "reason": "mean weekly revenue below BRL 5,000"
+      }
+    ],
+    "splits": {
+      "automotivo": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 18254.83,
+            "lower_90_brl": 13102.62,
+            "upper_90_brl": 23407.04
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 18254.83,
+            "lower_90_brl": 10968.5,
+            "upper_90_brl": 25541.16
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 18254.83,
+            "lower_90_brl": 9330.94,
+            "upper_90_brl": 27178.72
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 18254.83,
+            "lower_90_brl": 7950.41,
+            "upper_90_brl": 28559.25
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 18254.83,
+            "lower_90_brl": 6734.13,
+            "upper_90_brl": 29775.53
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 18254.83,
+            "lower_90_brl": 5634.54,
+            "upper_90_brl": 30875.12
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 18254.83,
+            "lower_90_brl": 4623.36,
+            "upper_90_brl": 31886.3
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 18254.83,
+            "lower_90_brl": 3682.17,
+            "upper_90_brl": 32827.49
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 18254.83,
+            "lower_90_brl": 2798.19,
+            "upper_90_brl": 33711.47
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 18254.83,
+            "lower_90_brl": 1962.11,
+            "upper_90_brl": 34547.55
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 18254.83,
+            "lower_90_brl": 1166.88,
+            "upper_90_brl": 35342.78
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 18254.83,
+            "lower_90_brl": 407.05,
+            "upper_90_brl": 36102.61
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 18254.83,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 36831.39
+          }
+        ],
+        "total_13wk_brl": 237312.79,
+        "total_lower_90_brl": 68360.9,
+        "total_upper_90_brl": 406586.41,
+        "mean_weekly_brl": 6819.28,
+        "zero_weeks": 1,
+        "lower_bounds_clipped_to_zero": 1
+      },
+      "beleza_saude": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 31551.34,
+            "lower_90_brl": 22732.22,
+            "upper_90_brl": 40370.46
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 31551.34,
+            "lower_90_brl": 19079.23,
+            "upper_90_brl": 44023.45
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 31551.34,
+            "lower_90_brl": 16276.18,
+            "upper_90_brl": 46826.5
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 31551.34,
+            "lower_90_brl": 13913.11,
+            "upper_90_brl": 49189.57
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 31551.34,
+            "lower_90_brl": 11831.2,
+            "upper_90_brl": 51271.48
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 31551.34,
+            "lower_90_brl": 9949.01,
+            "upper_90_brl": 53153.67
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 31551.34,
+            "lower_90_brl": 8218.15,
+            "upper_90_brl": 54884.53
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 31551.34,
+            "lower_90_brl": 6607.11,
+            "upper_90_brl": 56495.57
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 31551.34,
+            "lower_90_brl": 5093.99,
+            "upper_90_brl": 58008.69
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 31551.34,
+            "lower_90_brl": 3662.85,
+            "upper_90_brl": 59439.83
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 31551.34,
+            "lower_90_brl": 2301.64,
+            "upper_90_brl": 60801.04
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 31551.34,
+            "lower_90_brl": 1001.03,
+            "upper_90_brl": 62101.65
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 31551.34,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 63349.12
+          }
+        ],
+        "total_13wk_brl": 410167.42,
+        "total_lower_90_brl": 120665.72,
+        "total_upper_90_brl": 699915.56,
+        "mean_weekly_brl": 14457.17,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 1
+      },
+      "brinquedos": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 4921.04,
+            "lower_90_brl": 496.12,
+            "upper_90_brl": 9345.96
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 4921.04,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 11178.82
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 4921.04,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 12585.22
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 4921.04,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 13770.88
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 4921.04,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 14815.46
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 4921.04,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 15759.83
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 4921.04,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 16628.27
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 4921.04,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 17436.6
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 4921.04,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 18195.8
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 4921.04,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 18913.86
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 4921.04,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 19596.83
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 4921.04,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 20249.41
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 4921.04,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 20875.31
+          }
+        ],
+        "total_13wk_brl": 63973.52,
+        "total_lower_90_brl": 496.12,
+        "total_upper_90_brl": 209352.25,
+        "mean_weekly_brl": 5556.33,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 12
+      },
+      "cama_mesa_banho": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 18720.06,
+            "lower_90_brl": 10897.79,
+            "upper_90_brl": 26542.33
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 18720.06,
+            "lower_90_brl": 7657.7,
+            "upper_90_brl": 29782.42
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 18720.06,
+            "lower_90_brl": 5171.49,
+            "upper_90_brl": 32268.63
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 18720.06,
+            "lower_90_brl": 3075.52,
+            "upper_90_brl": 34364.6
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 18720.06,
+            "lower_90_brl": 1228.93,
+            "upper_90_brl": 36211.19
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 18720.06,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 37880.63
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 18720.06,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 39415.84
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 18720.06,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 40844.78
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 18720.06,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 42186.87
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 18720.06,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 43456.25
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 18720.06,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 44663.6
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 18720.06,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 45817.2
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 18720.06,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 46923.66
+          }
+        ],
+        "total_13wk_brl": 243360.78,
+        "total_lower_90_brl": 28031.43,
+        "total_upper_90_brl": 500358.0,
+        "mean_weekly_brl": 12054.54,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 8
+      },
+      "cool_stuff": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 8835.0
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 10674.55
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 12086.08
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 13276.06
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 14324.45
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 15272.27
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 16143.88
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 16955.15
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 17717.12
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 18437.8
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 19123.27
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 19778.22
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 4393.94,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 20406.41
+          }
+        ],
+        "total_13wk_brl": 57121.22,
+        "total_lower_90_brl": 0.0,
+        "total_upper_90_brl": 203030.26,
+        "mean_weekly_brl": 7259.75,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 13
+      },
+      "esporte_lazer": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 19559.99,
+            "lower_90_brl": 13407.43,
+            "upper_90_brl": 25712.55
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 19559.99,
+            "lower_90_brl": 10858.96,
+            "upper_90_brl": 28261.02
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 19559.99,
+            "lower_90_brl": 8903.45,
+            "upper_90_brl": 30216.53
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 19559.99,
+            "lower_90_brl": 7254.88,
+            "upper_90_brl": 31865.1
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 19559.99,
+            "lower_90_brl": 5802.46,
+            "upper_90_brl": 33317.52
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 19559.99,
+            "lower_90_brl": 4489.37,
+            "upper_90_brl": 34630.61
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 19559.99,
+            "lower_90_brl": 3281.86,
+            "upper_90_brl": 35838.12
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 19559.99,
+            "lower_90_brl": 2157.94,
+            "upper_90_brl": 36962.04
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 19559.99,
+            "lower_90_brl": 1102.32,
+            "upper_90_brl": 38017.66
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 19559.99,
+            "lower_90_brl": 103.9,
+            "upper_90_brl": 39016.08
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 19559.99,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 39965.71
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 19559.99,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 40873.07
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 19559.99,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 41743.34
+          }
+        ],
+        "total_13wk_brl": 254279.87,
+        "total_lower_90_brl": 57362.57,
+        "total_upper_90_brl": 456419.35,
+        "mean_weekly_brl": 11406.03,
+        "zero_weeks": 1,
+        "lower_bounds_clipped_to_zero": 3
+      },
+      "ferramentas_jardim": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 9451.77
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 11675.54
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 13381.89
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 14820.42
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 16087.79
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 17233.58
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 18287.24
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 19267.96
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 20189.08
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 21060.29
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 21888.93
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 22680.68
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 4083.11,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 23440.07
+          }
+        ],
+        "total_13wk_brl": 53080.43,
+        "total_lower_90_brl": 0.0,
+        "total_upper_90_brl": 229465.24,
+        "mean_weekly_brl": 5622.92,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 13
+      },
+      "informatica_acessorios": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 11382.33,
+            "lower_90_brl": 3731.64,
+            "upper_90_brl": 19033.02
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 11382.33,
+            "lower_90_brl": 562.61,
+            "upper_90_brl": 22202.05
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 11382.33,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 24633.72
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 11382.33,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 26683.72
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 11382.33,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 28489.8
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 11382.33,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 30122.63
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 11382.33,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 31624.16
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 11382.33,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 33021.76
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 11382.33,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 34334.41
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 11382.33,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 35575.95
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 11382.33,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 36756.81
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 11382.33,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 37885.11
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 11382.33,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 38967.3
+          }
+        ],
+        "total_13wk_brl": 147970.29,
+        "total_lower_90_brl": 4294.25,
+        "total_upper_90_brl": 399330.44,
+        "mean_weekly_brl": 10572.29,
+        "zero_weeks": 1,
+        "lower_bounds_clipped_to_zero": 11
+      },
+      "moveis_decoracao": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 12942.18,
+            "lower_90_brl": 7340.23,
+            "upper_90_brl": 18544.13
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 12942.18,
+            "lower_90_brl": 5019.82,
+            "upper_90_brl": 20864.54
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 12942.18,
+            "lower_90_brl": 3239.31,
+            "upper_90_brl": 22645.05
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 12942.18,
+            "lower_90_brl": 1738.27,
+            "upper_90_brl": 24146.09
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 12942.18,
+            "lower_90_brl": 415.83,
+            "upper_90_brl": 25468.53
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 12942.18,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 26664.11
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 12942.18,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 27763.56
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 12942.18,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 28786.9
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 12942.18,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 29748.04
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 12942.18,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 30657.12
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 12942.18,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 31521.76
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 12942.18,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 32347.92
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 12942.18,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 33140.32
+          }
+        ],
+        "total_13wk_brl": 168248.34,
+        "total_lower_90_brl": 17753.46,
+        "total_upper_90_brl": 352298.07,
+        "mean_weekly_brl": 8431.29,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 8
+      },
+      "relogios_presentes": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 19814.37,
+            "lower_90_brl": 9927.86,
+            "upper_90_brl": 29700.88
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 19814.37,
+            "lower_90_brl": 5832.74,
+            "upper_90_brl": 33796.0
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 19814.37,
+            "lower_90_brl": 2690.44,
+            "upper_90_brl": 36938.3
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 19814.37,
+            "lower_90_brl": 41.36,
+            "upper_90_brl": 39587.38
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 19814.37,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 41921.27
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 19814.37,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 44031.27
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 19814.37,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 45971.61
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 19814.37,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 47777.64
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 19814.37,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 49473.89
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 19814.37,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 51078.25
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 19814.37,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 52604.21
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 19814.37,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 54062.24
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 19814.37,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 55460.68
+          }
+        ],
+        "total_13wk_brl": 257586.81,
+        "total_lower_90_brl": 18492.4,
+        "total_upper_90_brl": 582403.62,
+        "mean_weekly_brl": 13953.23,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 9
+      },
+      "utilidades_domesticas": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 20836.56,
+            "lower_90_brl": 15989.18,
+            "upper_90_brl": 25683.94
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 20836.56,
+            "lower_90_brl": 13981.33,
+            "upper_90_brl": 27691.79
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 20836.56,
+            "lower_90_brl": 12440.65,
+            "upper_90_brl": 29232.47
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 20836.56,
+            "lower_90_brl": 11141.8,
+            "upper_90_brl": 30531.32
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 20836.56,
+            "lower_90_brl": 9997.49,
+            "upper_90_brl": 31675.63
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 20836.56,
+            "lower_90_brl": 8962.95,
+            "upper_90_brl": 32710.17
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 20836.56,
+            "lower_90_brl": 8011.59,
+            "upper_90_brl": 33661.53
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 20836.56,
+            "lower_90_brl": 7126.1,
+            "upper_90_brl": 34547.02
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 20836.56,
+            "lower_90_brl": 6294.42,
+            "upper_90_brl": 35378.7
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 20836.56,
+            "lower_90_brl": 5507.79,
+            "upper_90_brl": 36165.33
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 20836.56,
+            "lower_90_brl": 4759.61,
+            "upper_90_brl": 36913.51
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 20836.56,
+            "lower_90_brl": 4044.74,
+            "upper_90_brl": 37628.38
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 20836.56,
+            "lower_90_brl": 3359.08,
+            "upper_90_brl": 38314.04
+          }
+        ],
+        "total_13wk_brl": 270875.28,
+        "total_lower_90_brl": 111616.73,
+        "total_upper_90_brl": 430133.83,
+        "mean_weekly_brl": 7242.85,
+        "zero_weeks": 1,
+        "lower_bounds_clipped_to_zero": 0
+      },
+      "other_categories": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 78215.84,
+            "lower_90_brl": 50505.76,
+            "upper_90_brl": 105925.92
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 78215.84,
+            "lower_90_brl": 39027.87,
+            "upper_90_brl": 117403.81
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 78215.84,
+            "lower_90_brl": 30220.57,
+            "upper_90_brl": 126211.11
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 78215.84,
+            "lower_90_brl": 22795.68,
+            "upper_90_brl": 133636.0
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 78215.84,
+            "lower_90_brl": 16254.21,
+            "upper_90_brl": 140177.47
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 78215.84,
+            "lower_90_brl": 10340.28,
+            "upper_90_brl": 146091.4
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 78215.84,
+            "lower_90_brl": 4901.85,
+            "upper_90_brl": 151529.83
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 78215.84,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 156591.79
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 78215.84,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 161346.09
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 78215.84,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 165842.81
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 78215.84,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 170119.79
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 78215.84,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 174206.38
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 78215.84,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 178125.96
+          }
+        ],
+        "total_13wk_brl": 1016805.92,
+        "total_lower_90_brl": 174046.22,
+        "total_upper_90_brl": 1927208.36,
+        "mean_weekly_brl": 53242.87,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 6,
+        "note": "aggregate of the 63 category splits below the weekly-grain threshold"
+      }
+    }
+  },
+  "by_region": {
+    "model": "plain_naive",
+    "gates": {
+      "mean_weekly_revenue_min_brl": 5000.0,
+      "max_zero_weeks": 5
+    },
+    "splits_passing": [
+      "BA",
+      "MG",
+      "PR",
+      "RJ",
+      "RS",
+      "SC",
+      "SP"
+    ],
+    "splits_excluded": [
+      {
+        "name": "AC",
+        "mean_weekly_brl": 185.44,
+        "zero_weeks": 34,
+        "total_brl": 15762.25,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "AL",
+        "mean_weekly_brl": 943.91,
+        "zero_weeks": 4,
+        "total_brl": 80232.32,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "AM",
+        "mean_weekly_brl": 263.02,
+        "zero_weeks": 18,
+        "total_brl": 22356.84,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "AP",
+        "mean_weekly_brl": 158.52,
+        "zero_weeks": 42,
+        "total_brl": 13474.3,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "CE",
+        "mean_weekly_brl": 2637.86,
+        "zero_weeks": 1,
+        "total_brl": 224217.78,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "DF",
+        "mean_weekly_brl": 3492.79,
+        "zero_weeks": 1,
+        "total_brl": 296887.56,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "ES",
+        "mean_weekly_brl": 3166.54,
+        "zero_weeks": 0,
+        "total_brl": 269156.17,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "GO",
+        "mean_weekly_brl": 3362.5,
+        "zero_weeks": 1,
+        "total_brl": 285812.4,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "MA",
+        "mean_weekly_brl": 1390.24,
+        "zero_weeks": 2,
+        "total_brl": 118170.38,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "MS",
+        "mean_weekly_brl": 1372.61,
+        "zero_weeks": 4,
+        "total_brl": 116672.16,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "MT",
+        "mean_weekly_brl": 1828.28,
+        "zero_weeks": 2,
+        "total_brl": 155403.75,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "PA",
+        "mean_weekly_brl": 2090.98,
+        "zero_weeks": 1,
+        "total_brl": 177733.52,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "PB",
+        "mean_weekly_brl": 1344.4,
+        "zero_weeks": 3,
+        "total_brl": 114274.4,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "PE",
+        "mean_weekly_brl": 3054.4,
+        "zero_weeks": 2,
+        "total_brl": 259623.96,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "PI",
+        "mean_weekly_brl": 1016.3,
+        "zero_weeks": 3,
+        "total_brl": 86385.09,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "RN",
+        "mean_weekly_brl": 965.82,
+        "zero_weeks": 2,
+        "total_brl": 82094.49,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "RO",
+        "mean_weekly_brl": 541.55,
+        "zero_weeks": 6,
+        "total_brl": 46031.64,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "RR",
+        "mean_weekly_brl": 89.73,
+        "zero_weeks": 57,
+        "total_brl": 7626.85,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "SE",
+        "mean_weekly_brl": 689.83,
+        "zero_weeks": 2,
+        "total_brl": 58635.4,
+        "reason": "mean weekly revenue below BRL 5,000"
+      },
+      {
+        "name": "TO",
+        "mean_weekly_brl": 581.27,
+        "zero_weeks": 13,
+        "total_brl": 49407.99,
+        "reason": "mean weekly revenue below BRL 5,000"
+      }
+    ],
+    "splits": {
+      "BA": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 6892.4,
+            "lower_90_brl": 2079.11,
+            "upper_90_brl": 11705.69
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 6892.4,
+            "lower_90_brl": 85.37,
+            "upper_90_brl": 13699.43
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 6892.4,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 15229.27
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 6892.4,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 16518.99
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 6892.4,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 17655.25
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 6892.4,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 18682.52
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 6892.4,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 19627.18
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 6892.4,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 20506.45
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 6892.4,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 21332.28
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 6892.4,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 22113.38
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 6892.4,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 22856.29
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 6892.4,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 23566.14
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 6892.4,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 24246.98
+          }
+        ],
+        "total_13wk_brl": 89601.2,
+        "total_lower_90_brl": 2164.48,
+        "total_upper_90_brl": 247739.85,
+        "mean_weekly_brl": 5944.05,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 11
+      },
+      "MG": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 26161.78,
+            "lower_90_brl": 13627.1,
+            "upper_90_brl": 38696.46
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 26161.78,
+            "lower_90_brl": 8435.07,
+            "upper_90_brl": 43888.49
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 26161.78,
+            "lower_90_brl": 4451.09,
+            "upper_90_brl": 47872.47
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 26161.78,
+            "lower_90_brl": 1092.43,
+            "upper_90_brl": 51231.13
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 26161.78,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 54190.17
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 26161.78,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 56865.34
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 26161.78,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 59325.41
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 26161.78,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 61615.2
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 26161.78,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 63765.81
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 26161.78,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 65799.9
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 26161.78,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 67734.59
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 26161.78,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 69583.17
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 26161.78,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 71356.19
+          }
+        ],
+        "total_13wk_brl": 340103.14,
+        "total_lower_90_brl": 27605.69,
+        "total_upper_90_brl": 751924.33,
+        "mean_weekly_brl": 18279.11,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 9
+      },
+      "PR": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 10055.79,
+            "lower_90_brl": 4806.72,
+            "upper_90_brl": 15304.86
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 10055.79,
+            "lower_90_brl": 2632.48,
+            "upper_90_brl": 17479.1
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 10055.79,
+            "lower_90_brl": 964.13,
+            "upper_90_brl": 19147.45
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 10055.79,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 20553.94
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 10055.79,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 21793.08
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 10055.79,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 22913.34
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 10055.79,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 23943.54
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 10055.79,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 24902.41
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 10055.79,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 25803.01
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 10055.79,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 26654.82
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 10055.79,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 27465.0
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 10055.79,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 28239.12
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 10055.79,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 28981.6
+          }
+        ],
+        "total_13wk_brl": 130725.27,
+        "total_lower_90_brl": 8403.33,
+        "total_upper_90_brl": 303181.27,
+        "mean_weekly_brl": 7880.5,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 10
+      },
+      "RJ": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 34108.24,
+            "lower_90_brl": 21343.68,
+            "upper_90_brl": 46872.8
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 34108.24,
+            "lower_90_brl": 16056.43,
+            "upper_90_brl": 52160.05
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 34108.24,
+            "lower_90_brl": 11999.38,
+            "upper_90_brl": 56217.1
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 34108.24,
+            "lower_90_brl": 8579.12,
+            "upper_90_brl": 59637.36
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 34108.24,
+            "lower_90_brl": 5565.82,
+            "upper_90_brl": 62650.66
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 34108.24,
+            "lower_90_brl": 2841.58,
+            "upper_90_brl": 65374.9
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 34108.24,
+            "lower_90_brl": 336.39,
+            "upper_90_brl": 67880.09
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 34108.24,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 70211.86
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 34108.24,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 72401.92
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 34108.24,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 74473.32
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 34108.24,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 76443.49
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 34108.24,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 78325.97
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 34108.24,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 80131.51
+          }
+        ],
+        "total_13wk_brl": 443407.12,
+        "total_lower_90_brl": 66722.4,
+        "total_upper_90_brl": 862781.03,
+        "mean_weekly_brl": 21022.54,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 6
+      },
+      "RS": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 10445.47,
+            "lower_90_brl": 4855.25,
+            "upper_90_brl": 16035.69
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 10445.47,
+            "lower_90_brl": 2539.71,
+            "upper_90_brl": 18351.23
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 10445.47,
+            "lower_90_brl": 762.93,
+            "upper_90_brl": 20128.01
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 10445.47,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 21625.9
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 10445.47,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 22945.57
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 10445.47,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 24138.64
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 10445.47,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 25235.79
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 10445.47,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 26256.99
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 10445.47,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 27216.12
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 10445.47,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 28123.28
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 10445.47,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 28986.12
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 10445.47,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 29810.54
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 10445.47,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 30601.28
+          }
+        ],
+        "total_13wk_brl": 135791.11,
+        "total_lower_90_brl": 8157.89,
+        "total_upper_90_brl": 319455.16,
+        "mean_weekly_brl": 8647.91,
+        "zero_weeks": 1,
+        "lower_bounds_clipped_to_zero": 10
+      },
+      "SC": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 11900.87,
+            "lower_90_brl": 7333.0,
+            "upper_90_brl": 16468.74
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 11900.87,
+            "lower_90_brl": 5440.93,
+            "upper_90_brl": 18360.81
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 11900.87,
+            "lower_90_brl": 3989.09,
+            "upper_90_brl": 19812.65
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 11900.87,
+            "lower_90_brl": 2765.13,
+            "upper_90_brl": 21036.61
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 11900.87,
+            "lower_90_brl": 1686.8,
+            "upper_90_brl": 22114.94
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 11900.87,
+            "lower_90_brl": 711.92,
+            "upper_90_brl": 23089.82
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 11900.87,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 23986.32
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 11900.87,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 24820.75
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 11900.87,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 25604.48
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 11900.87,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 26345.74
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 11900.87,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 27050.78
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 11900.87,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 27724.43
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 11900.87,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 28370.56
+          }
+        ],
+        "total_13wk_brl": 154711.31,
+        "total_lower_90_brl": 21926.87,
+        "total_upper_90_brl": 304786.63,
+        "mean_weekly_brl": 6020.48,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 7
+      },
+      "SP": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 114883.75,
+            "lower_90_brl": 89900.05,
+            "upper_90_brl": 139867.45
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 114883.75,
+            "lower_90_brl": 79551.46,
+            "upper_90_brl": 150216.04
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 114883.75,
+            "lower_90_brl": 71610.71,
+            "upper_90_brl": 158156.79
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 114883.75,
+            "lower_90_brl": 64916.35,
+            "upper_90_brl": 164851.15
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 114883.75,
+            "lower_90_brl": 59018.5,
+            "upper_90_brl": 170749.0
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 114883.75,
+            "lower_90_brl": 53686.43,
+            "upper_90_brl": 176081.07
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 114883.75,
+            "lower_90_brl": 48783.09,
+            "upper_90_brl": 180984.41
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 114883.75,
+            "lower_90_brl": 44219.18,
+            "upper_90_brl": 185548.32
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 114883.75,
+            "lower_90_brl": 39932.65,
+            "upper_90_brl": 189834.85
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 114883.75,
+            "lower_90_brl": 35878.36,
+            "upper_90_brl": 193889.14
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 114883.75,
+            "lower_90_brl": 32022.19,
+            "upper_90_brl": 197745.31
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 114883.75,
+            "lower_90_brl": 28337.68,
+            "upper_90_brl": 201429.82
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 114883.75,
+            "lower_90_brl": 24803.74,
+            "upper_90_brl": 204963.76
+          }
+        ],
+        "total_13wk_brl": 1493488.75,
+        "total_lower_90_brl": 672660.39,
+        "total_upper_90_brl": 2314317.11,
+        "mean_weekly_brl": 59647.99,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 0
+      },
+      "other_states": {
+        "weeks": [
+          {
+            "week_start": "2018-08-20",
+            "point_brl": 30227.29,
+            "lower_90_brl": 14592.68,
+            "upper_90_brl": 45861.9
+          },
+          {
+            "week_start": "2018-08-27",
+            "point_brl": 30227.29,
+            "lower_90_brl": 8116.61,
+            "upper_90_brl": 52337.97
+          },
+          {
+            "week_start": "2018-09-03",
+            "point_brl": 30227.29,
+            "lower_90_brl": 3147.35,
+            "upper_90_brl": 57307.23
+          },
+          {
+            "week_start": "2018-09-10",
+            "point_brl": 30227.29,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 61496.51
+          },
+          {
+            "week_start": "2018-09-17",
+            "point_brl": 30227.29,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 65187.34
+          },
+          {
+            "week_start": "2018-09-24",
+            "point_brl": 30227.29,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 68524.11
+          },
+          {
+            "week_start": "2018-10-01",
+            "point_brl": 30227.29,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 71592.58
+          },
+          {
+            "week_start": "2018-10-08",
+            "point_brl": 30227.29,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 74448.64
+          },
+          {
+            "week_start": "2018-10-15",
+            "point_brl": 30227.29,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 77131.12
+          },
+          {
+            "week_start": "2018-10-22",
+            "point_brl": 30227.29,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 79668.27
+          },
+          {
+            "week_start": "2018-10-29",
+            "point_brl": 30227.29,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 82081.42
+          },
+          {
+            "week_start": "2018-11-05",
+            "point_brl": 30227.29,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 84387.17
+          },
+          {
+            "week_start": "2018-11-12",
+            "point_brl": 30227.29,
+            "lower_90_brl": 0.0,
+            "upper_90_brl": 86598.68
+          }
+        ],
+        "total_13wk_brl": 392954.77,
+        "total_lower_90_brl": 25856.64,
+        "total_upper_90_brl": 906622.94,
+        "mean_weekly_brl": 29175.99,
+        "zero_weeks": 0,
+        "lower_bounds_clipped_to_zero": 10,
+        "note": "aggregate of the 20 region (customer state) splits below the weekly-grain threshold"
+      }
+    }
+  },
+  "backtest_reference": {
+    "selected_model_backtest_mape_pct": 21.92,
+    "holt_holdout_mape_pct": 18.19,
+    "sarima_holdout_mape_pct": 16.95,
+    "phase_a_bar_mape_pct": 20.56,
+    "sarima_phase_b_caveat": "Phase B SARIMA grid pick was a parameter-count tie-break, not an AIC comparison: statsmodels' default loglikelihood_burn (106 states) exceeds the 85 observations, so its likelihood was identically 0. Phase C refits SARIMA with loglikelihood_burn=0; see src/forecast.py."
+  }
+}
