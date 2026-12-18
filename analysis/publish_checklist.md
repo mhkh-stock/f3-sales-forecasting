@@ -23,16 +23,16 @@ Owner: `mhkh-stock` · Visibility: public · LICENSE: proprietary
 - [x] Confirm no stub/partial data claimed as modelled (2016 + tail
   stubs labelled, never modelled — README + checklist limits)
 
-## Publish (proven flow — publish day 18 Dec 2026, parent executes)
-1. Browser task creates empty public repo `f3-sales-forecasting`.
-2. GitHub App pushes all text files (paths manifest, NUL-delimited).
-3. Browser task uploads binaries (charts PNG, stocking memo PDF,
-   one-pager PDF, app screenshots, architecture PNG) into matching
-   folders.
-4. LICENSE pushed/verified live, blob SHA `c21c637a`.
-5. Verify live: key files + every binary by byte size / blob SHA.
-6. Profile README library table: Flagship 3 row → ✅ Live + link.
-7. Second-pass review: records (TRACKER/SCHEDULE) match live state.
+## Publish (proven flow — DONE Fri 18 Dec 2026)
+1. [x] Browser task created empty public repo `f3-sales-forecasting`.
+2. [x] GitHub App pushed all 54 text files (commit 8413ca93).
+3. [x] Browser task uploaded 15 binaries into matching folders
+   (commits 6a58f95 screenshots + 83ef871 charts/PDFs).
+4. [x] LICENSE live, blob SHA `c21c637a` verified.
+5. [x] Verified live: all 15 binaries blob-SHA identical to local.
+6. [x] Profile README Flagship 3 row → ✅ Live + link (commit
+   b4f63644); portfolio card Live + link (v1.3.0, commit c4d66b25).
+7. [x] Second-pass review: TRACKER/SCHEDULE/queue match live state.
 
 ## Honest claims allowed at publish
 - Real Olist data via Flagship 1, restated basis; no synthetic data.
